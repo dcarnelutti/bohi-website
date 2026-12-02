@@ -1,7 +1,8 @@
 :root {
-  /* BohiApp brand palette (mirrors shopflow/constants/colors.ts) */
+  /* Design system de Bohi (artifact "Bohi", tema Crema). primary-dark y
+     text-muted tienen los valores que pasan AA desde 2026-09-23. */
   --primary: #e0622a;
-  --primary-dark: #c44d1e;
+  --primary-dark: #b84515;
   --primary-light: #fff0e8;
   --accent: #f5a826;
   --accent-light: #fff8e7;
@@ -12,9 +13,14 @@
   --surface-alt: #fff8f5;
   --border: #ede3d8;
   --border-dark: #d4c4b0;
+  --border-strong: #9c8570;
   --text-primary: #2d1f0e;
   --text-secondary: #7a6552;
-  --text-muted: #a8917a;
+  --text-muted: #836c57;
+  --on-primary: #ffffff;
+  --on-secondary: #ffffff;
+  --star: #ffb300;
+  --shadow-card: 0 2px 8px rgba(139, 69, 19, 0.08);
   --gradient-warm: linear-gradient(135deg, #f5a826, #e0622a);
   --gradient-earth: linear-gradient(135deg, #2d1f0e, #e0622a);
 }
@@ -32,7 +38,7 @@ html {
 body {
   background: var(--background);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -46,4 +52,9 @@ a {
 img {
   max-width: 100%;
   display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

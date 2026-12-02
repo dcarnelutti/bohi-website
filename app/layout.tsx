@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Manrope } from "next/font/google";
+import { getLocale } from "@/lib/i18n";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Manrope es la fuente de marca (design system de Bohi); los portales ya la usan.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
   description:
     "Descubre productos, tiendas, eventos y servicios de la comunidad latina. Compra de tiendas locales organizadas por país y cocina, consigue entradas para eventos y reserva servicios — todo en una sola app.",
   openGraph: {
+    siteName: "BohiApp",
     title: "BohiApp — Tu mercado latino, a un tap de distancia",
     description:
       "Productos, tiendas, eventos y servicios de la comunidad latina en una sola app.",
@@ -25,13 +28,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
   return (
-    <html lang="es" className={geistSans.variable}>
+    <html lang={locale} className={manrope.variable}>
       <body>{children}</body>
     </html>
   );

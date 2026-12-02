@@ -1,0 +1,130 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Search, Smartphone } from "lucide-react";
+import type { I18n } from "@/lib/i18n";
+import { SHOW_INACTIVE } from "@/lib/catalog";
+import { APP_STORE_URL, ORGANIZER_MAILTO, PROVIDERS_URL, VENDORS_URL } from "@/lib/site";
+import { LocaleSwitch } from "./LocaleSwitch";
+import styles from "./shop.module.css";
+
+function SearchForm({ i18n, defaultValue }: { i18n: I18n; defaultValue?: string }) {
+  const { m } = i18n;
+  return (
+    <form action="/search" role="search" className={styles.searchForm}>
+      <Search size={18} className={styles.searchIcon} aria-hidden />
+      <input
+        type="search"
+        name="q"
+        defaultValue={defaultValue}
+        placeholder={m.nav.searchPlaceholder}
+        aria-label={m.nav.searchLabel}
+        autoComplete="off"
+      />
+      <button type="submit" className={styles.searchButton}>
+        {m.nav.searchLabel}
+      </button>
+    </form>
+  );
+}
+
+export function SiteHeader({ i18n, query }: { i18n: I18n; query?: string }) {
+  const { m, locale } = i18n;
+  return (
+    <>
+      {SHOW_INACTIVE && <div className={styles.previewBanner}>{m.preview.banner}</div>}
+      <header className={styles.header}>
+        <div className={styles.container}>
+          <div className={styles.headerRow}>
+            <Link href="/" className={styles.brand}>
+              <Image src="/bohiapp.png" alt="" width={32} height={32} className={styles.brandLogo} />
+              <span>BohiApp</span>
+            </Link>
+            <SearchForm i18n={i18n} defaultValue={query} />
+            <div className={styles.headerActions}>
+              <a href="/#negocios" className={styles.headerLink}>
+                {m.nav.forBusiness}
+              </a>
+              <LocaleSwitch locale={locale} label={m.nav.language} />
+              <a href={APP_STORE_URL} className={`${styles.btnPrimary} ${styles.btnSmall}`}>
+                <Smartphone size={16} aria-hidden />
+                <span className={styles.getAppText}>{m.nav.getApp}</span>
+              </a>
+            </div>
+          </div>
+          <div className={styles.mobileSearch}>
+            <SearchForm i18n={i18n} defaultValue={query} />
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
+
+export function AppBand({ i18n }: { i18n: I18n }) {
+  const { m } = i18n;
+  return (
+    <section className={styles.appBand}>
+      <div className={styles.appBandText}>
+        <h2>{m.appBand.title}</h2>
+        <p>{m.appBand.body}</p>
+      </div>
+      <a href={APP_STORE_URL} className={styles.appStoreBtn}>
+        <Smartphone size={18} aria-hidden />
+        {m.appBand.appStore}
+      </a>
+    </section>
+  );
+}
+
+export function BusinessBand({ i18n }: { i18n: I18n }) {
+  const { m } = i18n;
+  const links = [
+    { href: VENDORS_URL, label: m.business.store, art: "store" },
+    { href: PROVIDERS_URL, label: m.business.provider, art: "toolbox" },
+    { href: ORGANIZER_MAILTO, label: m.business.organizer, art: "ticket" },
+  ];
+  return (
+    <section className={styles.businessBand} id="negocios">
+      <h2>{m.business.title}</h2>
+      <p>{m.business.body}</p>
+      <div className={styles.businessLinks}>
+        {links.map((l) => (
+          <a key={l.art} href={l.href} className={styles.businessLink}>
+            <img src={`/illustrations/${l.art}.svg`} alt="" />
+            {l.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function SiteFooter({ i18n }: { i18n: I18n }) {
+  const { m } = i18n;
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.footerRow}>
+          <Link href="/" className={styles.brand}>
+            <Image src="/bohiapp.png" alt="" width={28} height={28} className={styles.brandLogo} />
+            <span>BohiApp</span>
+          </Link>
+          {/* Apple pide que privacidad y soporte se alcancen desde la home:
+              el revisor entra por aquí. */}
+          <nav className={styles.footerNav}>
+            <Link href="/about">{m.footer.about}</Link>
+            <Link href="/faq">{m.footer.faq}</Link>
+            <Link href="/support">{m.footer.support}</Link>
+            <Link href="/privacy">{m.footer.privacy}</Link>
+            <Link href="/terms">{m.footer.terms}</Link>
+            <a href={VENDORS_URL}>{m.footer.vendors}</a>
+            <a href={PROVIDERS_URL}>{m.footer.providers}</a>
+          </nav>
+        </div>
+        <p className={styles.footerNote}>
+          © {new Date().getFullYear()} BohiApp. {m.footer.tagline}
+        </p>
+      </div>
+    </footer>
+  );
+}
