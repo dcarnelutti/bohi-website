@@ -8,7 +8,12 @@ export default function robots(): MetadataRoute.Robots {
   return {
     // /r/ queda permitido a propósito: Twitterbot respeta robots.txt y sin
     // acceso no arma la tarjeta de los links compartidos.
-    rules: { userAgent: "*", allow: "/", disallow: ["/search"] },
+    // Las páginas de cuenta no tienen nada que indexar (y además llevan noindex).
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/search", "/login", "/signup", "/reset", "/update-password", "/welcome", "/account", "/favorites", "/cart", "/auth/"],
+    },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

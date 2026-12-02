@@ -20,6 +20,13 @@
   --on-primary: #ffffff;
   --on-secondary: #ffffff;
   --star: #ffb300;
+  /* Avisos de formulario. Los dos textos pasan AA sobre su fondo. */
+  --danger: #b42318;
+  --danger-light: #fef3f2;
+  --danger-border: #f5c2bd;
+  --success: #067647;
+  --success-light: #ecfdf3;
+  --success-border: #abefc6;
   --shadow-card: 0 2px 8px rgba(139, 69, 19, 0.08);
   --gradient-warm: linear-gradient(135deg, #f5a826, #e0622a);
   --gradient-earth: linear-gradient(135deg, #2d1f0e, #e0622a);

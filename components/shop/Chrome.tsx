@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Smartphone } from "lucide-react";
+import { Search, Smartphone, UserRound } from "lucide-react";
 import type { I18n } from "@/lib/i18n";
 import { SHOW_INACTIVE } from "@/lib/catalog";
 import { APP_STORE_URL, ORGANIZER_MAILTO, PROVIDERS_URL, VENDORS_URL } from "@/lib/site";
+import type { SessionUser } from "@/lib/supabase-server";
+import { HeaderCart } from "@/components/cart/HeaderCart";
 import { LocaleSwitch } from "./LocaleSwitch";
+import account from "@/components/account/account.module.css";
 import styles from "./shop.module.css";
 
 function SearchForm({ i18n, defaultValue }: { i18n: I18n; defaultValue?: string }) {
@@ -27,7 +30,27 @@ function SearchForm({ i18n, defaultValue }: { i18n: I18n; defaultValue?: string 
   );
 }
 
-export function SiteHeader({ i18n, query }: { i18n: I18n; query?: string }) {
+function AccountLink({ i18n, user }: { i18n: I18n; user: SessionUser | null }) {
+  const { m } = i18n;
+  if (!user) {
+    return (
+      <Link href="/login" className={account.signInLink} aria-label={m.nav.signIn}>
+        <UserRound size={18} aria-hidden />
+        <span className={account.signInText}>{m.nav.signIn}</span>
+      </Link>
+    );
+  }
+  const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
+  return (
+    <Link href="/account" className={account.iconLink} aria-label={m.nav.account} title={m.nav.account}>
+      <span className={account.accountInitial} aria-hidden>
+        {initial}
+      </span>
+    </Link>
+  );
+}
+
+export function SiteHeader({ i18n, query, user }: { i18n: I18n; query?: string; user: SessionUser | null }) {
   const { m, locale } = i18n;
   return (
     <>
@@ -44,11 +67,17 @@ export function SiteHeader({ i18n, query }: { i18n: I18n; query?: string }) {
               <a href="/#negocios" className={styles.headerLink}>
                 {m.nav.forBusiness}
               </a>
-              <LocaleSwitch locale={locale} label={m.nav.language} />
-              <a href={APP_STORE_URL} className={`${styles.btnPrimary} ${styles.btnSmall}`}>
+              <LocaleSwitch locale={locale} label={m.nav.language} signedIn={!!user} />
+              <a
+                href={APP_STORE_URL}
+                className={`${styles.btnPrimary} ${styles.btnSmall} ${styles.getAppButton}`}
+                aria-label={m.nav.getApp}
+              >
                 <Smartphone size={16} aria-hidden />
                 <span className={styles.getAppText}>{m.nav.getApp}</span>
               </a>
+              <HeaderCart locale={locale} />
+              <AccountLink i18n={i18n} user={user} />
             </div>
           </div>
           <div className={styles.mobileSearch}>

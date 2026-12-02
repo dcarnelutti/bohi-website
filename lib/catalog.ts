@@ -56,6 +56,7 @@ export type ProductDetail = ProductSummary & {
   is_active: boolean;
   preorder_enabled: boolean | null;
   preorder_deadline: string | null;
+  preorder_payment: string | null;
   preorder_note: string | null;
 };
 
@@ -291,7 +292,7 @@ export const getProduct = cache(async (id: string): Promise<ProductDetail | null
   const { data, error } = await supabase
     .from("products")
     .select(
-      `${PRODUCT_SUMMARY}, description, category, stock, is_active, preorder_enabled, preorder_deadline, preorder_note`,
+      `${PRODUCT_SUMMARY}, description, category, stock, is_active, preorder_enabled, preorder_deadline, preorder_payment, preorder_note`,
     )
     .eq("id", id)
     .maybeSingle();

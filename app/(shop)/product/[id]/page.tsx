@@ -7,8 +7,12 @@ import { getProduct, getStoreProducts } from "@/lib/catalog";
 import { eventDayLong, money } from "@/lib/format";
 import { countryByOrigin } from "@/lib/site";
 import { JsonLd, ProductCard, initials } from "@/components/shop/Cards";
-import { BuyPanel } from "@/components/shop/BuyPanel";
+import { AddToCart } from "@/components/cart/AddToCart";
+import { FavoriteButton } from "@/components/cart/FavoriteButton";
+import type { CartProduct } from "@/lib/cart";
+import { createSupabaseServer, getSessionUser } from "@/lib/supabase-server";
 import styles from "@/components/shop/shop.module.css";
+import account from "@/components/account/account.module.css";
 
 type Params = Promise<{ id: string }>;
 
@@ -37,10 +41,29 @@ export default async function ProductPage({ params }: { params: Params }) {
   const [i18n, product] = await Promise.all([getI18n(), getProduct(id)]);
   if (!product) notFound();
   const { m, intl, locale } = i18n;
-  const more = (await getStoreProducts(product.store_id)).filter((p) => p.id !== product.id).slice(0, 8);
+  const [moreAll, user] = await Promise.all([getStoreProducts(product.store_id), getSessionUser()]);
+  const more = moreAll.filter((p) => p.id !== product.id).slice(0, 8);
+  const favorite = user ? await isFavorite(user.id, product.id) : false;
   const country = countryByOrigin(product.country_origin);
   const images = product.images ?? [];
   const soldOut = product.stock !== null && product.stock <= 0 && !product.preorder_enabled;
+  // La instantánea que guarda el carrito, con las mismas claves que guarda la app.
+  const snapshot: CartProduct = {
+    id: product.id,
+    title: product.title,
+    description: product.description,
+    price: product.price,
+    images: images,
+    category: product.category,
+    stock: product.stock,
+    store_id: product.store_id,
+    is_active: product.is_active,
+    country_origin: product.country_origin,
+    preorder_enabled: product.preorder_enabled,
+    preorder_deadline: product.preorder_deadline,
+    preorder_payment: product.preorder_payment,
+    preorder_note: product.preorder_note,
+  };
 
   return (
     <div className={styles.container}>
@@ -98,7 +121,10 @@ export default async function ProductPage({ params }: { params: Params }) {
         </div>
 
         <div className={styles.detailInfo}>
-          <h1>{product.title}</h1>
+          <div className={account.titleRow}>
+            <h1>{product.title}</h1>
+            <FavoriteButton locale={locale} productId={product.id} userId={user?.id ?? null} initial={favorite} />
+          </div>
           <p className={styles.detailPrice}>{money(product.price)}</p>
           <div className={styles.detailMeta}>
             {country && (
@@ -129,7 +155,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             </div>
           )}
 
-          <BuyPanel i18n={i18n} label={m.buy.order}>
+          <div className={styles.buyPanel}>
             {soldOut && (
               <p className={styles.notice} style={{ marginTop: 0, marginBottom: 12 }}>
                 <PackageX size={18} aria-hidden /> {m.product.outOfStock}
@@ -141,7 +167,9 @@ export default async function ProductPage({ params }: { params: Params }) {
                 {m.product.preorderUntil(eventDayLong(product.preorder_deadline, intl))}
               </p>
             )}
-          </BuyPanel>
+            <AddToCart locale={locale} product={snapshot} disabled={soldOut} />
+            <p>{m.cart.addNote}</p>
+          </div>
 
           {(product.description || product.preorder_note) && (
             <div className={styles.block}>
@@ -172,4 +200,15 @@ export default async function ProductPage({ params }: { params: Params }) {
       )}
     </div>
   );
+}
+
+async function isFavorite(userId: string, productId: string): Promise<boolean> {
+  const supabase = await createSupabaseServer();
+  const { data } = await supabase
+    .from("wishlists")
+    .select("product_id")
+    .eq("user_id", userId)
+    .eq("product_id", productId)
+    .maybeSingle();
+  return !!data;
 }

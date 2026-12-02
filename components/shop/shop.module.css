@@ -142,6 +142,10 @@
   color: var(--on-secondary);
 }
 
+.getAppButton {
+  flex-shrink: 0;
+}
+
 .mobileSearch {
   display: none;
   padding-bottom: 12px;
@@ -160,6 +164,12 @@
   }
   .getAppText {
     display: none;
+  }
+  .headerActions {
+    gap: 6px;
+  }
+  .getAppButton {
+    padding: 8px 10px;
   }
 }
 
