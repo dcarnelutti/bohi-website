@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, ChevronRight, Clock, Globe, Languages, MapPin, Star } from "lucide-react";
+import { BadgeCheck, CalendarCheck, ChevronRight, Clock, Globe, Languages, MapPin, Star } from "lucide-react";
 import { getI18n } from "@/lib/i18n";
 import { getDefaultImages, getProvider, getProviderReviews } from "@/lib/catalog";
 import { cityName, eventDayLong, minutes, money } from "@/lib/format";
@@ -49,6 +49,8 @@ export default async function ProviderPage({ params }: { params: Params }) {
     provider.banner_url ??
     (provider.category_slug ? defaults.get(`provider_category:${provider.category_slug}`) : null);
   const safeWebsite = provider.website_url && /^https?:\/\//i.test(provider.website_url) ? provider.website_url : null;
+  // Igual que la app: solo se reservan en línea los servicios con precio.
+  const canBook = !!provider.booking_enabled && provider.services.some((s) => s.price > 0);
 
   return (
     <div className={styles.container}>
@@ -188,13 +190,22 @@ export default async function ProviderPage({ params }: { params: Params }) {
         </div>
 
         <aside className={styles.aside}>
-          <BuyPanel i18n={i18n} label={m.buy.book}>
-            {!provider.booking_enabled && (
+          {canBook ? (
+            // Reservar en la web: mismo calendario, mismo cobro y misma cita que en la app.
+            <div className={styles.buyPanel}>
+              <Link href={`/provider/${provider.id}/book`} className={`${styles.btnPrimary} ${styles.btnBlock}`}>
+                <CalendarCheck size={18} aria-hidden />
+                {m.booking.cta}
+              </Link>
+              <p>{m.booking.alsoInApp}</p>
+            </div>
+          ) : (
+            <BuyPanel i18n={i18n} label={m.buy.book}>
               <p className={styles.notice} style={{ marginTop: 0, marginBottom: 12 }}>
                 {m.provider.bookingOff}
               </p>
-            )}
-          </BuyPanel>
+            </BuyPanel>
+          )}
         </aside>
       </div>
     </div>
