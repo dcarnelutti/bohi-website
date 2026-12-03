@@ -46,6 +46,8 @@ export default async function BookedPage({ params, searchParams }: { params: Par
   }
 
   const back = `/provider/${id}/book`;
+  // Un servicio sin horario (migración 111) se guarda sin hora.
+  const untimed = !appt.starts_at;
 
   if (failed) {
     return (
@@ -53,10 +55,10 @@ export default async function BookedPage({ params, searchParams }: { params: Par
         <div className={s.done}>
           <img src="/illustrations/warning-sign.svg" alt="" />
           <h1>{m.booking.notCompleted}</h1>
-          <p>{m.booking.notCompletedBody}</p>
+          <p>{untimed ? m.booking.untimedNotCompletedBody : m.booking.notCompletedBody}</p>
           <div className={s.doneActions}>
-            <Link href={back} className={shop.btnPrimary}>
-              {m.booking.tryAgain}
+            <Link href={untimed && appt.service_id ? `${back}?service=${appt.service_id}` : back} className={shop.btnPrimary}>
+              {untimed ? m.booking.untimedTryAgain : m.booking.tryAgain}
             </Link>
           </div>
         </div>
@@ -70,7 +72,17 @@ export default async function BookedPage({ params, searchParams }: { params: Par
     <div className={shop.container}>
       <div className={s.done}>
         <img src={waiting ? "/illustrations/hourglass.svg" : "/illustrations/check-badge.svg"} alt="" />
-        <h1>{waiting ? m.booking.confirming : card ? m.booking.confirmed : m.booking.booked}</h1>
+        <h1>
+          {waiting
+            ? m.booking.confirming
+            : untimed
+              ? card
+                ? m.booking.requestConfirmed
+                : m.booking.requestSent
+              : card
+                ? m.booking.confirmed
+                : m.booking.booked}
+        </h1>
 
         <div className={s.doneCard}>
           {provider && (
@@ -83,10 +95,17 @@ export default async function BookedPage({ params, searchParams }: { params: Par
             <span>{m.booking.service}</span>
             <span>{serviceName}</span>
           </div>
-          <div className={s.summaryItem}>
-            <span>{m.booking.dateTime}</span>
-            <SlotWhen iso={appt.starts_at} intl={intl} timeZone={tz} />
-          </div>
+          {appt.starts_at ? (
+            <div className={s.summaryItem}>
+              <span>{m.booking.dateTime}</span>
+              <SlotWhen iso={appt.starts_at} intl={intl} timeZone={tz} />
+            </div>
+          ) : (
+            <div className={s.summaryItem}>
+              <span>{m.booking.whenLabel}</span>
+              <span>{m.booking.untimedWhen}</span>
+            </div>
+          )}
           <div className={s.summaryTotal}>
             <span>{card ? (paid ? m.booking.paid : m.booking.total) : m.booking.total}</span>
             <strong>{amount}</strong>
@@ -97,7 +116,8 @@ export default async function BookedPage({ params, searchParams }: { params: Par
           <AwaitConfirmation waiting={m.booking.confirming} slow={m.booking.confirmingSlow} />
         ) : (
           <>
-            {!card && <p>{m.booking.paidOnSite(amount)}</p>}
+            {!card && <p>{untimed ? m.booking.paidDirect(amount) : m.booking.paidOnSite(amount)}</p>}
+            {untimed && provider && <p>{m.booking.untimedNext(provider.name)}</p>}
             <p>{sp.email === "failed" ? m.booking.emailFailed : m.booking.emailSent}</p>
           </>
         )}

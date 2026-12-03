@@ -31,8 +31,9 @@ export function AppointmentCheckout({
   providerId: string;
   providerName: string;
   serviceId: string;
-  slotStart: string;
-  slotEnd: string;
+  /** null en un servicio sin horario (migración 111). */
+  slotStart: string | null;
+  slotEnd: string | null;
   price: number;
   currency: string;
   payment: { card: boolean; inPerson: boolean };
@@ -41,7 +42,10 @@ export function AppointmentCheckout({
   const m = messages[locale].booking;
   const router = useRouter();
   const amount = money(price, currency);
-  const here = `/provider/${providerId}/checkout?${new URLSearchParams({ service: serviceId, start: slotStart, end: slotEnd })}`;
+  const untimed = !slotStart;
+  const here = `/provider/${providerId}/checkout?${new URLSearchParams(
+    slotStart && slotEnd ? { service: serviceId, start: slotStart, end: slotEnd } : { service: serviceId },
+  )}`;
   const back = `/provider/${providerId}/book?service=${serviceId}`;
 
   const [name, setName] = useState(defaults.name);
@@ -49,7 +53,8 @@ export function AppointmentCheckout({
   const [phone, setPhone] = useState(defaults.phone);
   const [notes, setNotes] = useState("");
   // Como en la app: 30 minutos por defecto, pero solo si el recordatorio puede llegar.
-  const [reminder, setReminder] = useState<10 | 30 | 60 | null>(defaults.hasPush ? 30 : null);
+  // Sin horario no hay nada que recordar.
+  const [reminder, setReminder] = useState<10 | 30 | 60 | null>(defaults.hasPush && !untimed ? 30 : null);
   const [mode, setMode] = useState<"card" | "in_person">(payment.card ? "card" : "in_person");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ text: string; slotTaken?: boolean } | null>(null);
@@ -61,6 +66,13 @@ export function AppointmentCheckout({
     e.preventDefault();
     if (busy) return;
     setError(null);
+    // Sin horario, lo que escribe la persona es todo lo que tiene el proveedor
+    // para trabajar (el servidor también lo exige).
+    if (untimed && !notes.trim()) {
+      setError({ text: m.requestRequired });
+      document.getElementById("bk-notes")?.focus();
+      return;
+    }
     setBusy(true);
     try {
       const result = mode === "card" ? await startCardBooking(input()) : await bookInPerson(input());
@@ -110,7 +122,7 @@ export function AppointmentCheckout({
         clientSecret={hold.clientSecret}
         stripeAccountId={hold.stripeAccountId}
         amount={amount}
-        note={`${m.payingTo(providerName)} ${m.holdNote}`}
+        note={untimed ? m.payingTo(providerName) : `${m.payingTo(providerName)} ${m.holdNote}`}
         donePath={`/provider/${providerId}/booked?appointment=${hold.appointmentId}`}
         backLabel={m.changeDetails}
         onBack={backToDetails}
@@ -135,14 +147,33 @@ export function AppointmentCheckout({
             <label htmlFor="bk-phone">{m.phoneOptional}</label>
             <input id="bk-phone" type="tel" className={acc.input} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" maxLength={40} />
           </div>
-          <div className={acc.field}>
-            <label htmlFor="bk-notes">{m.notesOptional}</label>
-            <textarea id="bk-notes" className={acc.input} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
-          </div>
+          {untimed ? (
+            <div className={acc.field}>
+              <label htmlFor="bk-notes">{m.requestLabel}</label>
+              <textarea
+                id="bk-notes"
+                className={acc.input}
+                rows={5}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                maxLength={1000}
+                required
+                aria-describedby="bk-notes-hint"
+              />
+              <p id="bk-notes-hint" className={acc.hint}>
+                {m.requestHint(providerName)}
+              </p>
+            </div>
+          ) : (
+            <div className={acc.field}>
+              <label htmlFor="bk-notes">{m.notesOptional}</label>
+              <textarea id="bk-notes" className={acc.input} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={1000} />
+            </div>
+          )}
         </div>
       </section>
 
-      {defaults.hasPush && (
+      {defaults.hasPush && !untimed && (
         <fieldset className={s.step} style={{ border: "1px solid var(--border)" }}>
           <legend style={{ float: "left", width: "100%", padding: 0 }}>
             <h2 style={{ marginBottom: 4 }}>{m.reminderTitle}</h2>
@@ -167,14 +198,14 @@ export function AppointmentCheckout({
               <input type="radio" name="pay" checked={mode === "card"} onChange={() => setMode("card")} />
               <span className={s.optionMain}>
                 <strong>{m.payCard}</strong>
-                <span>{m.payCardSub}</span>
+                <span>{untimed ? m.payCardSubUntimed : m.payCardSub}</span>
               </span>
             </label>
             <label className={s.option}>
               <input type="radio" name="pay" checked={mode === "in_person"} onChange={() => setMode("in_person")} />
               <span className={s.optionMain}>
-                <strong>{m.payOnSite}</strong>
-                <span>{m.payOnSiteSub(amount)}</span>
+                <strong>{untimed ? m.payDirect : m.payOnSite}</strong>
+                <span>{untimed ? m.payDirectSub(amount) : m.payOnSiteSub(amount)}</span>
               </span>
             </label>
           </div>
@@ -182,8 +213,8 @@ export function AppointmentCheckout({
       )}
       {!payment.card && payment.inPerson && (
         <section className={s.step}>
-          <h2>{m.payOnSite}</h2>
-          <p className={s.muted}>{m.payOnSiteSub(amount)}</p>
+          <h2>{untimed ? m.payDirect : m.payOnSite}</h2>
+          <p className={s.muted}>{untimed ? m.payDirectSub(amount) : m.payOnSiteSub(amount)}</p>
         </section>
       )}
 
@@ -202,7 +233,7 @@ export function AppointmentCheckout({
       </div>
 
       <button type="submit" className={`${shop.btnPrimary} ${shop.btnBlock} ${busy ? acc.btnBusy : ""}`} disabled={busy}>
-        {busy ? m.processing : mode === "card" ? m.continueToPay : m.bookOnSite}
+        {busy ? m.processing : mode === "card" ? m.continueToPay : untimed ? m.sendRequest : m.bookOnSite}
       </button>
     </form>
   );

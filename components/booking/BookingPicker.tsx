@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Clock } from "lucide-react";
+import { Clock, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { money, minutes } from "@/lib/format";
 import { addDays, dayParts, slotTime, todayIn, zoneName } from "@/lib/booking-dates";
 import { loginHref } from "@/lib/paths";
 import { supabaseBrowser } from "@/lib/supabase-browser";
+import shop from "@/components/shop/shop.module.css";
 import s from "./booking.module.css";
 
-type Service = { id: string; name: string; description: string | null; price: number; duration_minutes: number };
+type Service = { id: string; name: string; description: string | null; price: number; duration_minutes: number; requires_slot: boolean };
 type Slot = { slot_start: string; slot_end: string };
 
 /**
@@ -23,6 +24,7 @@ export function BookingPicker({
   locale,
   intl,
   providerId,
+  providerName,
   timeZone,
   maxDays,
   currency,
@@ -33,6 +35,7 @@ export function BookingPicker({
   locale: Locale;
   intl: string;
   providerId: string;
+  providerName: string;
   timeZone: string;
   maxDays: number;
   currency: string;
@@ -55,6 +58,8 @@ export function BookingPicker({
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [showZone, setShowZone] = useState(false);
+  // Un servicio sin horario (migración 111) se compra sin elegir día ni hora.
+  const untimed = services.find((x) => x.id === serviceId)?.requires_slot === false;
 
   useEffect(() => {
     const t = todayIn(timeZone);
@@ -66,7 +71,7 @@ export function BookingPicker({
   const days = useMemo(() => (today ? Array.from({ length: maxDays }, (_, i) => addDays(today, i)) : []), [today, maxDays]);
 
   const load = useCallback(() => {
-    if (!serviceId || !day) return;
+    if (!serviceId || !day || untimed) return;
     let cancelled = false;
     setSlots(null);
     setFailed(false);
@@ -86,12 +91,12 @@ export function BookingPicker({
     return () => {
       cancelled = true;
     };
-  }, [providerId, serviceId, day]);
+  }, [providerId, serviceId, day, untimed]);
 
   useEffect(() => load(), [load]);
 
-  const checkoutHref = (slot: Slot) => {
-    const q = new URLSearchParams({ service: serviceId!, start: slot.slot_start, end: slot.slot_end });
+  const checkoutHref = (slot: Slot | null) => {
+    const q = new URLSearchParams(slot ? { service: serviceId!, start: slot.slot_start, end: slot.slot_end } : { service: serviceId! });
     const href = `/provider/${providerId}/checkout?${q}`;
     // Mirar horarios no pide cuenta; reservar sí. Después de entrar vuelve aquí mismo.
     return signedIn ? href : loginHref(href);
@@ -113,10 +118,17 @@ export function BookingPicker({
               />
               <span className={s.optionMain}>
                 <strong>{svc.name}</strong>
-                <span>
-                  <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
-                  {minutes(svc.duration_minutes, locale)}
-                </span>
+                {svc.requires_slot === false ? (
+                  <span>
+                    <MessageCircle size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                    {m.noSlotTag}
+                  </span>
+                ) : (
+                  <span>
+                    <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                    {minutes(svc.duration_minutes, locale)}
+                  </span>
+                )}
                 {svc.description && <span>{svc.description}</span>}
               </span>
               <span className={s.optionPrice}>{money(svc.price, currency)}</span>
@@ -125,63 +137,76 @@ export function BookingPicker({
         </div>
       </section>
 
-      <section className={s.step} aria-labelledby="pick-day">
-        <h2 id="pick-day">{m.chooseDay}</h2>
-        <div className={s.days}>
-          {days.map((d) => {
-            const p = dayParts(d, intl);
-            return (
-              <button
-                key={d}
-                type="button"
-                className={s.day}
-                aria-pressed={day === d}
-                aria-label={new Date(`${d}T12:00:00Z`).toLocaleDateString(intl, {
-                  weekday: "long",
-                  month: "long",
-                  day: "numeric",
-                  timeZone: "UTC",
-                })}
-                onClick={() => setDay(d)}
-              >
-                <span>{p.weekday}</span>
-                <strong>{p.day}</strong>
-                <span>{p.month}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      {untimed ? (
+        <section className={s.step} aria-labelledby="untimed-title">
+          <h2 id="untimed-title">{m.untimedTitle}</h2>
+          <p className={s.muted} style={{ marginBottom: 16 }}>{m.untimedBody(providerName)}</p>
+          {!signedIn && <p className={s.muted} style={{ marginBottom: 12 }}>{m.signInToBuy}</p>}
+          <Link href={checkoutHref(null)} className={shop.btnPrimary} prefetch={false}>
+            {m.untimedContinue}
+          </Link>
+        </section>
+      ) : (
+        <>
+          <section className={s.step} aria-labelledby="pick-day">
+            <h2 id="pick-day">{m.chooseDay}</h2>
+            <div className={s.days}>
+              {days.map((d) => {
+                const p = dayParts(d, intl);
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    className={s.day}
+                    aria-pressed={day === d}
+                    aria-label={new Date(`${d}T12:00:00Z`).toLocaleDateString(intl, {
+                      weekday: "long",
+                      month: "long",
+                      day: "numeric",
+                      timeZone: "UTC",
+                    })}
+                    onClick={() => setDay(d)}
+                  >
+                    <span>{p.weekday}</span>
+                    <strong>{p.day}</strong>
+                    <span>{p.month}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
 
-      <section className={s.step} aria-labelledby="pick-slot" aria-live="polite">
-        <h2 id="pick-slot">{m.availableSlots}</h2>
-        {!signedIn && <p className={s.muted} style={{ marginBottom: 12 }}>{m.signInToBook}</p>}
-        {!serviceId ? (
-          <p className={s.muted}>{m.chooseService}</p>
-        ) : slots === null ? (
-          <p className={s.muted} aria-busy="true">
-            {m.loadingSlots}
-          </p>
-        ) : failed ? (
-          <p className={s.muted}>
-            {m.slotsFailed}{" "}
-            <button type="button" className={s.slot} style={{ minHeight: 0, padding: "4px 10px" }} onClick={load}>
-              {m.retry}
-            </button>
-          </p>
-        ) : slots.length === 0 ? (
-          <p className={s.muted}>{m.noSlots}</p>
-        ) : (
-          <div className={s.slots}>
-            {slots.map((slot) => (
-              <Link key={slot.slot_start} href={checkoutHref(slot)} className={s.slot} prefetch={false}>
-                {slotTime(slot.slot_start, intl, timeZone)}
-              </Link>
-            ))}
-          </div>
-        )}
-        {showZone && <p className={s.zone}>{m.timesIn(zoneName(intl, timeZone))}</p>}
-      </section>
+          <section className={s.step} aria-labelledby="pick-slot" aria-live="polite">
+            <h2 id="pick-slot">{m.availableSlots}</h2>
+            {!signedIn && <p className={s.muted} style={{ marginBottom: 12 }}>{m.signInToBook}</p>}
+            {!serviceId ? (
+              <p className={s.muted}>{m.chooseService}</p>
+            ) : slots === null ? (
+              <p className={s.muted} aria-busy="true">
+                {m.loadingSlots}
+              </p>
+            ) : failed ? (
+              <p className={s.muted}>
+                {m.slotsFailed}{" "}
+                <button type="button" className={s.slot} style={{ minHeight: 0, padding: "4px 10px" }} onClick={load}>
+                  {m.retry}
+                </button>
+              </p>
+            ) : slots.length === 0 ? (
+              <p className={s.muted}>{m.noSlots}</p>
+            ) : (
+              <div className={s.slots}>
+                {slots.map((slot) => (
+                  <Link key={slot.slot_start} href={checkoutHref(slot)} className={s.slot} prefetch={false}>
+                    {slotTime(slot.slot_start, intl, timeZone)}
+                  </Link>
+                ))}
+              </div>
+            )}
+            {showZone && <p className={s.zone}>{m.timesIn(zoneName(intl, timeZone))}</p>}
+          </section>
+        </>
+      )}
     </div>
   );
 }
