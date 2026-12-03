@@ -2,20 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
-import { loadStripe } from "@stripe/stripe-js";
-import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
-import { Lock } from "lucide-react";
+import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { money } from "@/lib/format";
 import { bookInPerson, releaseHold, startCardBooking, type BookingInput } from "@/lib/booking-actions";
 import { loginHref } from "@/lib/paths";
+import { StripePayment } from "@/components/payments/StripePayment";
 import shop from "@/components/shop/shop.module.css";
 import acc from "@/components/account/account.module.css";
 import s from "./booking.module.css";
-
-const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "";
 
 type Hold = { appointmentId: string; clientSecret: string; stripeAccountId: string };
 
@@ -109,12 +105,14 @@ export function AppointmentCheckout({
 
   if (hold) {
     return (
-      <PaymentStep
+      <StripePayment
         locale={locale}
-        hold={hold}
+        clientSecret={hold.clientSecret}
+        stripeAccountId={hold.stripeAccountId}
         amount={amount}
-        providerId={providerId}
-        providerName={providerName}
+        note={`${m.payingTo(providerName)} ${m.holdNote}`}
+        donePath={`/provider/${providerId}/booked?appointment=${hold.appointmentId}`}
+        backLabel={m.changeDetails}
         onBack={backToDetails}
       />
     );
@@ -205,148 +203,6 @@ export function AppointmentCheckout({
 
       <button type="submit" className={`${shop.btnPrimary} ${shop.btnBlock} ${busy ? acc.btnBusy : ""}`} disabled={busy}>
         {busy ? m.processing : mode === "card" ? m.continueToPay : m.bookOnSite}
-      </button>
-    </form>
-  );
-}
-
-/**
- * Segundo paso: el Payment Element cargado sobre la cuenta conectada del
- * proveedor. El client secret de un direct charge solo vale en ese contexto,
- * igual que en la app con `initStripe({ stripeAccountId })`.
- */
-function PaymentStep({
-  locale,
-  hold,
-  amount,
-  providerId,
-  providerName,
-  onBack,
-}: {
-  locale: Locale;
-  hold: Hold;
-  amount: string;
-  providerId: string;
-  providerName: string;
-  onBack: () => void;
-}) {
-  const m = messages[locale].booking;
-  const stripePromise = useMemo(
-    () => (PUBLISHABLE_KEY ? loadStripe(PUBLISHABLE_KEY, { stripeAccount: hold.stripeAccountId }) : null),
-    [hold.stripeAccountId],
-  );
-
-  if (!stripePromise) {
-    return (
-      <div role="alert" className={acc.error}>
-        {m.paymentLoadFailed}
-      </div>
-    );
-  }
-
-  return (
-    <Elements
-      stripe={stripePromise}
-      options={{
-        clientSecret: hold.clientSecret,
-        locale: locale === "es" ? "es-419" : "en",
-        appearance: {
-          theme: "stripe",
-          variables: {
-            colorPrimary: "#B84515",
-            colorText: "#2d1f0e",
-            borderRadius: "10px",
-            fontSizeBase: "16px",
-          },
-        },
-      }}
-    >
-      <PaymentForm locale={locale} hold={hold} amount={amount} providerId={providerId} providerName={providerName} onBack={onBack} />
-    </Elements>
-  );
-}
-
-function PaymentForm({
-  locale,
-  hold,
-  amount,
-  providerId,
-  providerName,
-  onBack,
-}: {
-  locale: Locale;
-  hold: Hold;
-  amount: string;
-  providerId: string;
-  providerName: string;
-  onBack: () => void;
-}) {
-  const m = messages[locale].booking;
-  const stripe = useStripe();
-  const elements = useElements();
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const booked = `/provider/${providerId}/booked?appointment=${hold.appointmentId}`;
-
-  async function pay(e: React.FormEvent) {
-    e.preventDefault();
-    if (!stripe || !elements || busy) return;
-    setBusy(true);
-    setError(null);
-    const { error: payError, paymentIntent } = await stripe.confirmPayment({
-      elements,
-      // Solo los métodos que necesitan salir del sitio (bancos, por ejemplo)
-      // usan esta dirección; con tarjeta se vuelve aquí mismo.
-      confirmParams: { return_url: `${window.location.origin}${booked}` },
-      redirect: "if_required",
-    });
-    if (payError) {
-      // Un rechazo de tarjeta no suelta el horario: la persona puede corregir y
-      // volver a intentar con el mismo cobro.
-      setError(payError.type === "card_error" || payError.type === "validation_error" ? (payError.message ?? m.paymentFailed) : m.paymentFailed);
-      setBusy(false);
-      return;
-    }
-    if (paymentIntent && (paymentIntent.status === "succeeded" || paymentIntent.status === "processing")) {
-      router.push(booked);
-      return;
-    }
-    setError(m.paymentFailed);
-    setBusy(false);
-  }
-
-  return (
-    <form className={s.steps} onSubmit={pay}>
-      <section className={s.step}>
-        <h2>{m.pay(amount)}</h2>
-        <div className={s.payBox}>
-          <PaymentElement onReady={() => setReady(true)} options={{ layout: "tabs" }} />
-          <p className={s.secure}>
-            <Lock size={14} aria-hidden />
-            <span>
-              {m.payingTo(providerName)} {m.holdNote}
-            </span>
-          </p>
-        </div>
-      </section>
-      <div aria-live="polite">
-        {error && (
-          <div role="alert" className={acc.error}>
-            {error}
-          </div>
-        )}
-      </div>
-      <button
-        type="submit"
-        className={`${shop.btnPrimary} ${shop.btnBlock} ${busy || !ready ? acc.btnBusy : ""}`}
-        disabled={!stripe || !ready || busy}
-      >
-        {busy ? m.processing : m.pay(amount)}
-      </button>
-      <button type="button" className={acc.textButton} onClick={onBack} disabled={busy} style={{ alignSelf: "center" }}>
-        {m.changeDetails}
       </button>
     </form>
   );

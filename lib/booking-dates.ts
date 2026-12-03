@@ -39,7 +39,7 @@ export function slotTime(iso: string, intl: string, timeZone: string): string {
 }
 
 /** "viernes, 5 de diciembre, 3:00 p. m." */
-export function slotWhen(iso: string, intl: string, timeZone: string): string {
+export function slotWhen(iso: string, intl: string, timeZone?: string): string {
   return new Date(iso).toLocaleString(intl, {
     weekday: "long",
     month: "long",

@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { LogIn, Smartphone, Trash2, UserPlus } from "lucide-react";
+import { LogIn, Trash2, UserPlus } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { MAX_QTY, unitPrice, type CartProduct } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { messages } from "@/lib/messages";
-import { APP_STORE_URL } from "@/lib/site";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { QtyStepper } from "./AddToCart";
 import { useCart } from "./CartProvider";
@@ -180,32 +179,28 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
           </span>
           <strong>{money(subtotal)}</strong>
         </div>
-        <button type="button" className={`${shop.btnPrimary} ${shop.btnBlock} ${s.btnDisabled}`} disabled aria-describedby="checkout-soon">
-          {m.checkout}
-        </button>
         {signedIn ? (
           <>
-            <p id="checkout-soon" className={s.summaryNote}>
-              <strong>{m.checkoutSoonTitle}</strong>
-              {m.checkoutSoonBody}
-            </p>
-            <a href={APP_STORE_URL} className={`${shop.btnGhost} ${shop.btnBlock}`}>
-              <Smartphone size={18} aria-hidden /> {messages[locale].nav.getApp}
-            </a>
+            {available.length > 0 ? (
+              <Link href="/checkout" className={`${shop.btnPrimary} ${shop.btnBlock}`}>
+                {m.checkout}
+              </Link>
+            ) : (
+              <button type="button" className={`${shop.btnPrimary} ${shop.btnBlock} ${s.btnDisabled}`} disabled>
+                {m.checkout}
+              </button>
+            )}
             <p className={s.summaryNote}>{m.synced}</p>
           </>
         ) : (
           <>
-            <p id="checkout-soon" className={s.summaryNote}>
-              <strong>{m.checkoutSoonTitle}</strong>
-              {m.guestBody}
-            </p>
-            <Link href="/login?next=%2Fcart" className={`${shop.btnGhost} ${shop.btnBlock}`}>
+            <Link href="/login?next=%2Fcheckout" className={`${shop.btnPrimary} ${shop.btnBlock}`}>
               <LogIn size={18} aria-hidden /> {messages[locale].auth.signIn}
             </Link>
-            <Link href="/signup?next=%2Fcart" className={`${shop.btnGhost} ${shop.btnBlock}`}>
+            <Link href="/signup?next=%2Fcheckout" className={`${shop.btnGhost} ${shop.btnBlock}`}>
               <UserPlus size={18} aria-hidden /> {messages[locale].auth.createAccount}
             </Link>
+            <p className={s.summaryNote}>{m.guestBody}</p>
           </>
         )}
       </aside>

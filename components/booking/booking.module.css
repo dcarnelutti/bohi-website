@@ -383,3 +383,79 @@
     animation-duration: 3s;
   }
 }
+
+/* Checkout del carrito: horas de retiro elegibles y avisos de la tienda. */
+.slot[aria-pressed="true"] {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+.slot:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.label {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.notice,
+.block {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notice {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.block {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.summaryLine span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summaryLine span:last-child {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.summaryMuted {
+  color: var(--text-secondary);
+}
+
+.summaryCredit {
+  color: var(--success, #15803d);
+}
+
+.footNote {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  text-align: center;
+}

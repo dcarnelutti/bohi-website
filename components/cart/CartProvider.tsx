@@ -30,6 +30,8 @@ type CartContext = {
   remove: (line: Pick<CartItem, "product_id" | "variant_id">) => void;
   /** Actualiza las instantáneas con los datos de ahora (precio, título, fotos). */
   refreshProducts: (fresh: Map<string, Partial<CartProduct>>) => void;
+  /** Vacía el carrito y lo guarda ya, sin esperar el medio segundo: se usa al hacer el pedido. */
+  clear: () => void;
 };
 
 const Ctx = createContext<CartContext | null>(null);
@@ -204,6 +206,11 @@ export function CartProvider({ userId, children }: { userId: string | null; chil
     [commit],
   );
 
+  const clear = useCallback(() => {
+    commit([]);
+    flush();
+  }, [commit, flush]);
+
   const value = useMemo<CartContext>(
     () => ({
       ready,
@@ -216,8 +223,9 @@ export function CartProvider({ userId, children }: { userId: string | null; chil
       setQty,
       remove,
       refreshProducts,
+      clear,
     }),
-    [ready, userId, items, add, replaceWith, setQty, remove, refreshProducts],
+    [ready, userId, items, add, replaceWith, setQty, remove, refreshProducts, clear],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
