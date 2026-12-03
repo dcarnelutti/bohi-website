@@ -375,13 +375,66 @@ export const search = cache(async (query: string, limit = 12): Promise<SearchRes
   logError("search_products", products.error);
   logError("search_providers", providers.error);
   logError("search_events", events.error);
-  return {
+  const results: SearchResults = {
     stores: (stores.data ?? []) as SearchResults["stores"],
     products: (products.data ?? []) as SearchResults["products"],
     providers: (providers.data ?? []) as SearchResults["providers"],
     events: (events.data ?? []) as SearchResults["events"],
   };
+  return SHOW_INACTIVE ? withInactive(results, query, limit) : results;
 });
+
+/**
+ * Solo la vista previa de la LAN (CATALOG_SHOW_INACTIVE). Ahí el inicio muestra
+ * la tienda de demostración inactiva, pero las RPC filtran `is_active` dentro de
+ * la base, así que la búsqueda no la encontraba. Lo que falta se agrega después
+ * de lo que devolvieron las RPC: lo activo sale en el mismo orden que en
+ * producción. Es un `ilike` simple (sin similitud ni nombres de servicios).
+ */
+async function withInactive(results: SearchResults, query: string, limit: number): Promise<SearchResults> {
+  // El término va dentro de un filtro `or` de PostgREST, donde comas,
+  // paréntesis, comillas y puntos tienen significado: se deja solo texto.
+  const safe = query.replace(/[^\p{L}\p{N}\s'-]/gu, " ").replace(/\s+/g, " ").trim();
+  if (!safe) return results;
+  const like = (cols: string[]) => cols.map((c) => `${c}.ilike."%${safe}%"`).join(",");
+
+  const [products, stores, providers] = await Promise.all([
+    supabase
+      .from("products")
+      .select("id, title, price, images, store_id, store:stores(name)")
+      .or(like(["title", "description", "category"]))
+      .order("title")
+      .limit(limit),
+    supabase.from("stores").select("id, name, logo_url, city").or(like(["name", "city"])).order("name").limit(limit),
+    supabase
+      .from("service_providers")
+      .select("id, full_name, company, category, specialty")
+      .or(like(["full_name", "company", "specialty", "category"]))
+      .order("full_name")
+      .limit(limit),
+  ]);
+  logError("search_inactive_products", products.error);
+  logError("search_inactive_stores", stores.error);
+  logError("search_inactive_providers", providers.error);
+
+  type ProductRow = Omit<SearchResults["products"][number], "store_name"> & { store: { name: string } | null };
+  const productRows = ((products.data ?? []) as unknown as ProductRow[]).map(({ store, ...p }) => ({
+    ...p,
+    store_name: store?.name ?? null,
+  }));
+
+  return {
+    ...results,
+    products: appendMissing(results.products, productRows, limit),
+    stores: appendMissing(results.stores, (stores.data ?? []) as SearchResults["stores"], limit),
+    providers: appendMissing(results.providers, (providers.data ?? []) as SearchResults["providers"], limit),
+  };
+}
+
+function appendMissing<T extends { id: string }>(first: T[], extra: T[], limit: number): T[] {
+  const seen = new Set(first.map((r) => r.id));
+  return [...first, ...extra.filter((r) => !seen.has(r.id))].slice(0, limit);
+}
 
 // ── Sitemap ───────────────────────────────────────────────────────────
 
