@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@stripe/react-stripe-js": "7.1.0",
+    "@stripe/stripe-js": "10.3.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.112.3",
     "lucide-react": "^0.468.0",
