@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CheckoutPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const { id } = await params;
   const { service: serviceId = "", start = "", end = "" } = await searchParams;
-  const here = `/provider/${id}/checkout?${new URLSearchParams({ service: serviceId, start, end })}`;
+  const here = `/provider/${id}/checkout?${new URLSearchParams(start ? { service: serviceId, start, end } : { service: serviceId })}`;
 
   const defaults = await getContactDefaults();
   if (!defaults) redirect(loginHref(here));
@@ -38,10 +38,14 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
   const service = provider.services.find((x) => x.id === serviceId);
   const back = `/provider/${provider.id}/book${service ? `?service=${service.id}` : ""}`;
 
+  // Un servicio sin horario (migración 111) se compra sin elegir hora: no hay
+  // nada que revisar.
+  const untimed = service?.requires_slot === false;
+
   // El horario se vuelve a mirar aquí para no mostrar un checkout de algo que
   // ya se ocupó o ya pasó. La garantía real la da el servidor al reservar.
-  const slot = service && provider.booking_enabled ? await findSlot(provider, service.id, start) : null;
-  if (!service || !slot) {
+  const slot = service && !untimed && provider.booking_enabled ? await findSlot(provider, service.id, start) : null;
+  if (!service || !provider.booking_enabled || (!untimed && !slot)) {
     return (
       <div className={styles.container}>
         <div className={styles.section}>
@@ -53,15 +57,16 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
 
   const payment = await getPaymentOptions(provider.id);
   const amount = money(service.price, provider.currency);
-  const hasFees = provider.cancellation_fee !== null || provider.no_show_fee !== null;
+  // Cancelar o no presentarse no aplica a algo que no tiene hora.
+  const hasFees = !untimed && (provider.cancellation_fee !== null || provider.no_show_fee !== null);
 
   return (
     <div className={styles.container}>
       <div className={acc.pageHead}>
         <Link href={back} className={acc.link} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-          <ChevronLeft size={16} aria-hidden /> {m.booking.pickAnother}
+          <ChevronLeft size={16} aria-hidden /> {untimed ? m.booking.chooseService : m.booking.pickAnother}
         </Link>
-        <h1 style={{ marginTop: 8 }}>{m.booking.confirmTitle}</h1>
+        <h1 style={{ marginTop: 8 }}>{untimed ? m.booking.confirmRequestTitle : m.booking.confirmTitle}</h1>
         <p>{m.booking.with(provider.name)}</p>
       </div>
       <div className={s.layout}>
@@ -70,8 +75,8 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
           providerId={provider.id}
           providerName={provider.name}
           serviceId={service.id}
-          slotStart={slot.start}
-          slotEnd={slot.end}
+          slotStart={slot?.start ?? null}
+          slotEnd={slot?.end ?? null}
           price={service.price}
           currency={provider.currency}
           payment={payment}
@@ -83,10 +88,17 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
             <span>{m.booking.service}</span>
             <span>{service.name}</span>
           </div>
-          <div className={s.summaryItem}>
-            <span>{m.booking.dateTime}</span>
-            <SlotWhen iso={slot.start} intl={intl} timeZone={provider.timezone} />
-          </div>
+          {slot ? (
+            <div className={s.summaryItem}>
+              <span>{m.booking.dateTime}</span>
+              <SlotWhen iso={slot.start} intl={intl} timeZone={provider.timezone} />
+            </div>
+          ) : (
+            <div className={s.summaryItem}>
+              <span>{m.booking.whenLabel}</span>
+              <span>{m.booking.untimedWhen}</span>
+            </div>
+          )}
           {hasFees && (
             <p className={s.policy}>
               <strong>{m.booking.cancellationPolicy}</strong>

@@ -66,6 +66,8 @@ export type Service = {
   description?: string | null;
   price: number;
   duration_minutes: number;
+  /** false = se compra sin elegir horario (migración 111). */
+  requires_slot?: boolean;
   sort_order: number;
 };
 
@@ -159,7 +161,7 @@ const PRODUCT_SUMMARY =
 const PROVIDER_SUMMARY = `
   id, full_name, company, category, category_slug, specialty, city, avatar_url,
   rating, review_count, is_verified,
-  services:provider_services!provider_services_provider_id_fkey (id, name, price, duration_minutes, sort_order)`;
+  services:provider_services!provider_services_provider_id_fkey (id, name, price, duration_minutes, requires_slot, sort_order)`;
 const EVENT_SUMMARY =
   "id, title, subtitle, event_type, venue_name, city, event_date, price_from, price_to, currency, image_url, listing_only";
 

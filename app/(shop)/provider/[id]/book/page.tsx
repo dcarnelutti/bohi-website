@@ -52,6 +52,7 @@ export default async function BookPage({ params, searchParams }: { params: Param
             locale={locale}
             intl={intl}
             providerId={provider.id}
+            providerName={provider.name}
             timeZone={provider.timezone}
             maxDays={provider.max_advance_days}
             currency={provider.currency}

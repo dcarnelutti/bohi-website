@@ -12,8 +12,9 @@ import { getI18n } from "./i18n";
 
 export type BookingInput = {
   serviceId: string;
-  slotStart: string;
-  slotEnd: string;
+  /** null en un servicio sin horario (migración 111): el servidor lo decide por el servicio. */
+  slotStart: string | null;
+  slotEnd: string | null;
   name: string;
   email: string;
   phone: string;
@@ -21,7 +22,14 @@ export type BookingInput = {
   reminder: 10 | 30 | 60 | null;
 };
 
-type Failure = { ok: false; error: string; slotTaken?: boolean; notConnected?: boolean; signedOut?: boolean };
+type Failure = {
+  ok: false;
+  error: string;
+  slotTaken?: boolean;
+  notConnected?: boolean;
+  signedOut?: boolean;
+  needsNotes?: boolean;
+};
 
 export type CardStart =
   | { ok: true; appointmentId: string; clientSecret: string; stripeAccountId: string }
@@ -35,7 +43,8 @@ const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 function validate(input: BookingInput, m: Awaited<ReturnType<typeof getI18n>>["m"]["booking"]): BookingInput | Failure {
   const name = String(input.name ?? "").trim().slice(0, 120);
   const email = String(input.email ?? "").trim().slice(0, 200);
-  if (!isUuid(String(input.serviceId)) || Number.isNaN(Date.parse(input.slotStart)) || Number.isNaN(Date.parse(input.slotEnd))) {
+  const hasSlot = !!input.slotStart;
+  if (!isUuid(String(input.serviceId)) || (hasSlot && (Number.isNaN(Date.parse(input.slotStart!)) || Number.isNaN(Date.parse(String(input.slotEnd)))))) {
     return { ok: false, error: m.failed };
   }
   if (!name) return { ok: false, error: m.nameRequired };
@@ -43,6 +52,8 @@ function validate(input: BookingInput, m: Awaited<ReturnType<typeof getI18n>>["m
   const reminder = [10, 30, 60].includes(Number(input.reminder)) ? (Number(input.reminder) as 10 | 30 | 60) : null;
   return {
     ...input,
+    slotStart: hasSlot ? input.slotStart : null,
+    slotEnd: hasSlot ? input.slotEnd : null,
     name,
     email,
     phone: String(input.phone ?? "").trim().slice(0, 40),
@@ -104,6 +115,7 @@ export async function startCardBooking(input: BookingInput): Promise<CardStart> 
   console.error("[booking] create-appointment-payment-intent", status, data?.error ?? data);
   if (status === 401) return { ok: false, error: m.booking.failed, signedOut: true };
   if (data?.code === "PROVIDER_NOT_CONNECTED") return { ok: false, error: m.booking.notConnected, notConnected: true };
+  if (data?.code === "NOTES_REQUIRED") return { ok: false, error: m.booking.requestRequired, needsNotes: true };
   if (status === 409) return { ok: false, error: m.booking.slotTaken, slotTaken: true };
   return { ok: false, error: m.booking.failed };
 }
@@ -145,6 +157,7 @@ export async function bookInPerson(input: BookingInput): Promise<InPersonResult>
     console.error("[booking] book_appointment_in_person", error?.code, error?.message);
     if (error?.code === "23P01") return { ok: false, error: m.booking.slotTaken, slotTaken: true };
     if (error?.code === "28000") return { ok: false, error: m.booking.failed, signedOut: true };
+    if (error?.message === "NOTES_REQUIRED") return { ok: false, error: m.booking.requestRequired, needsNotes: true };
     return { ok: false, error: m.booking.failed };
   }
   const appointmentId = String(data);

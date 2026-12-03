@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, CalendarCheck, ChevronRight, Clock, Globe, Languages, MapPin, Star } from "lucide-react";
+import { BadgeCheck, CalendarCheck, ChevronRight, Clock, Globe, Languages, MapPin, MessageCircle, Star } from "lucide-react";
 import { getI18n } from "@/lib/i18n";
 import { getDefaultImages, getProvider, getProviderReviews } from "@/lib/catalog";
 import { cityName, eventDayLong, minutes, money } from "@/lib/format";
@@ -144,10 +144,17 @@ export default async function ProviderPage({ params }: { params: Params }) {
                   <div key={s.id} className={styles.listItem}>
                     <div className={styles.listItemMain}>
                       <strong>{s.name}</strong>
-                      <span>
-                        <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
-                        {minutes(s.duration_minutes, locale)}
-                      </span>
+                      {s.requires_slot === false ? (
+                        <span>
+                          <MessageCircle size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                          {m.booking.noSlotTag}
+                        </span>
+                      ) : (
+                        <span>
+                          <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                          {minutes(s.duration_minutes, locale)}
+                        </span>
+                      )}
                       {s.description && <p>{s.description}</p>}
                     </div>
                     <span className={styles.listItemPrice}>

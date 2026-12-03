@@ -11,6 +11,8 @@ export type BookableService = {
   description: string | null;
   price: number;
   duration_minutes: number;
+  /** false = no ocupa la agenda: se compra sin elegir horario (migración 111). */
+  requires_slot: boolean;
 };
 
 export type BookingProvider = {
@@ -40,7 +42,7 @@ export const getBookingProvider = cache(async (id: string): Promise<BookingProvi
       .maybeSingle(),
     supabase
       .from("provider_services")
-      .select("id, name, description, price, duration_minutes")
+      .select("id, name, description, price, duration_minutes, requires_slot")
       .eq("provider_id", id)
       .eq("is_active", true)
       .order("sort_order", { ascending: true }),
@@ -59,7 +61,7 @@ export const getBookingProvider = cache(async (id: string): Promise<BookingProvi
     no_show_fee: p.no_show_fee === null ? null : Number(p.no_show_fee),
     currency: p.booking_currency || "CAD",
     services: ((svcs.data ?? []) as BookableService[])
-      .map((s) => ({ ...s, price: Number(s.price ?? 0) }))
+      .map((s) => ({ ...s, price: Number(s.price ?? 0), requires_slot: s.requires_slot !== false }))
       .filter((s) => s.price > 0),
   };
 });
@@ -121,7 +123,8 @@ export type Appointment = {
   service_id: string | null;
   status: string;
   payment_method: string | null;
-  starts_at: string;
+  /** null en un servicio sin horario. */
+  starts_at: string | null;
   price: number;
   currency: string;
   service_name: string | null;
