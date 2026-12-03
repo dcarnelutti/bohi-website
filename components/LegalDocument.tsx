@@ -11,6 +11,11 @@ export interface Section {
   blocks: Block[];
 }
 
+function sectionId(title: string): string | undefined {
+  const n = title.match(/^(\d+)\./)?.[1];
+  return n ? `section-${n}` : undefined;
+}
+
 function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
@@ -69,7 +74,10 @@ export function LegalDocument({
         {intro ? <Blocks blocks={intro} /> : null}
 
         {sections.map((s) => (
-          <section key={s.title} className={styles.section}>
+          // El ancla sale del número de la sección ("4. Data Storage…" → #section-4)
+          // para poder enlazarla desde el registro, que por la PIPA tiene que
+          // señalar la parte de proveedores fuera de Canadá.
+          <section key={s.title} id={sectionId(s.title)} className={styles.section}>
             <h2 className={styles.sectionTitle}>{s.title}</h2>
             <Blocks blocks={s.blocks} />
           </section>

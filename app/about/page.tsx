@@ -55,7 +55,7 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a href="#" className={styles.brand}>
+        <a href="/" className={styles.brand}>
           <Image src="/bohiapp.png" alt="BohiApp" width={36} height={36} className={styles.logo} />
           <span>BohiApp</span>
         </a>
