@@ -12,7 +12,8 @@
  * Se aplica como `object-position: x% y%`, que pone el punto x,y de la foto en el punto
  * x,y del recuadro: el punto queda siempre a la vista, cualquiera sea la forma.
  *
- * Copia idéntica en provider-portal/src/lib y shopflow/lib: si cambia el formato, cambiar las tres.
+ * Hay una copia idéntica en provider-portal/src/lib, vendor-portal/src/lib, website/lib y
+ * shopflow/lib (esta última suma `focusContentPosition`): si cambia el formato, cambiar las cuatro.
  */
 export type Focus = { x: number; y: number };
 
