@@ -325,9 +325,14 @@
   color: var(--on-secondary);
 }
 
-.tabIcon {
+/* Ficha de color con el sticker, como las categorías de la app (allá 60 px con dibujo de 42). */
+.tabTile {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
+  border-radius: 9px;
+  flex-shrink: 0;
 }
 
 .chips {

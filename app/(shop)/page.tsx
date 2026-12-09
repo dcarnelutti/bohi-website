@@ -30,6 +30,8 @@ import {
 } from "@/components/shop/Cards";
 import { AppBand, BusinessBand } from "@/components/shop/Chrome";
 import styles from "@/components/shop/shop.module.css";
+import { StickerIcon, type StickerName } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -45,10 +47,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const TABS: { id: Tab; art: string }[] = [
-  { id: "all", art: "house" },
-  { id: "products", art: "shopping-bag" },
-  { id: "services", art: "handshake" },
+// Los mismos stickers que la fila de categorías del inicio de la app, cada uno en su ficha de color.
+const TABS: { id: Tab; art: StickerName }[] = [
+  { id: "all", art: "home" },
+  { id: "products", art: "basket" },
+  { id: "services", art: "calendar" },
   { id: "events", art: "ticket" },
 ];
 
@@ -124,7 +127,9 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
               className={styles.tab}
               aria-current={effectiveTab === t.id ? "page" : undefined}
             >
-              <img src={`/illustrations/${t.art}.svg`} alt="" className={styles.tabIcon} />
+              <span className={styles.tabTile} style={{ background: STICKER_TILE[t.art] }}>
+                <StickerIcon name={t.art} size={24} />
+              </span>
               {m.tabs[t.id]}
             </Link>
           ))}
