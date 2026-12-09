@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { supabase } from "@/lib/supabase";
+import { focusPosition, plainUrl } from "@/lib/imageFocus";
 
 /**
  * La tarjeta que se ve al pegar un link de BohiApp en WhatsApp, Instagram o X.
@@ -58,11 +59,11 @@ export default async function Image({ params }: { params: Promise<{ token: strin
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={photo}
+            src={plainUrl(photo)}
             alt=""
             width={600}
             height={630}
-            style={{ width: 600, height: 630, objectFit: "cover" }}
+            style={{ width: 600, height: 630, objectFit: "cover", objectPosition: focusPosition(photo) ?? "50% 50%" }}
           />
         ) : null}
 

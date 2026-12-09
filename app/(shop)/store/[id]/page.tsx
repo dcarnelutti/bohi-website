@@ -8,6 +8,7 @@ import { cityName } from "@/lib/format";
 import { VENDORS_URL, mapsUrl } from "@/lib/site";
 import { EmptyState, JsonLd, ProductCard, initials } from "@/components/shop/Cards";
 import styles from "@/components/shop/shop.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 type Params = Promise<{ id: string }>;
 
@@ -71,10 +72,10 @@ export default async function StorePage({ params }: { params: Params }) {
         <span>{store.name}</span>
       </nav>
 
-      <div className={`${styles.cover} ${store.banner_url ? "" : styles.coverEmpty}`}>{store.banner_url && <img src={store.banner_url} alt="" />}</div>
+      <div className={`${styles.cover} ${store.banner_url ? "" : styles.coverEmpty}`}>{store.banner_url && <Photo src={store.banner_url} />}</div>
       <div className={styles.profileHead}>
         {store.logo_url ? (
-          <img src={store.logo_url} alt="" className={styles.profileAvatar} />
+          <Photo src={store.logo_url} className={styles.profileAvatar} />
         ) : (
           <span className={`${styles.profileAvatar} ${styles.storeLogoFallback}`} aria-hidden>
             {initials(store.name)}

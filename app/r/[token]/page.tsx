@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { StoreButton } from "./StoreButton";
 import styles from "./page.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 export const dynamic = "force-dynamic";
 
@@ -132,7 +133,7 @@ export default async function ShareLanding({
         <span className={styles.badge}>{TYPE_LABELS[share.share_type]}</span>
         {share.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={share.image_url} alt={share.title} className={styles.image} />
+          <Photo src={share.image_url} alt={share.title} className={styles.image} />
         ) : (
           <span className={styles.emoji}>{TYPE_EMOJIS[share.share_type]}</span>
         )}

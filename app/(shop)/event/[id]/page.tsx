@@ -9,6 +9,7 @@ import { mapsUrl } from "@/lib/site";
 import { JsonLd } from "@/components/shop/Cards";
 import { BuyPanel } from "@/components/shop/BuyPanel";
 import styles from "@/components/shop/shop.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 type Params = Promise<{ id: string }>;
 
@@ -100,7 +101,7 @@ export default async function EventPage({ params }: { params: Params }) {
       <div className={styles.detail}>
         <div className={styles.galleryMain} style={{ aspectRatio: "4 / 3" }}>
           {image ? (
-            <img src={image} alt={event.title} />
+            <Photo src={image} alt={event.title} />
           ) : (
             <div className={styles.cardPlaceholder}>
               <img src="/illustrations/party-popper.svg" alt="" />

@@ -4,6 +4,7 @@ import type { I18n } from "@/lib/i18n";
 import type { EventSummary, ProductSummary, ProviderSummary, StoreSummary } from "@/lib/catalog";
 import { cityName, eventDay, eventTime, money } from "@/lib/format";
 import styles from "./shop.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 // Las fotos vienen de Supabase Storage y de lo que suba cada vendedor, así que
 // van con <img> y carga diferida en lugar de next/image (que exigiría listar
@@ -31,7 +32,7 @@ export function ProductCard({ product, i18n }: { product: ProductSummary; i18n: 
   return (
     <Link href={`/product/${product.id}`} className={`${styles.card} ${styles.productCard}`}>
       <div className={styles.cardMedia}>
-        {image ? <img src={image} alt="" loading="lazy" /> : <Placeholder art="shopping-bag" />}
+        {image ? <Photo src={image} loading="lazy" /> : <Placeholder art="shopping-bag" />}
       </div>
       <div className={styles.cardBody}>
         <span className={styles.cardTitle}>{product.title}</span>
@@ -47,10 +48,10 @@ export function StoreCard({ store }: { store: StoreSummary }) {
   return (
     <Link href={`/store/${store.id}`} className={`${styles.card} ${styles.storeCard}`}>
       <div className={styles.storeBanner}>
-        {store.banner_url && <img src={store.banner_url} alt="" loading="lazy" />}
+        {store.banner_url && <Photo src={store.banner_url} loading="lazy" />}
       </div>
       {store.logo_url ? (
-        <img src={store.logo_url} alt="" className={styles.storeLogo} loading="lazy" />
+        <Photo src={store.logo_url} className={styles.storeLogo} loading="lazy" />
       ) : (
         <span className={`${styles.storeLogo} ${styles.storeLogoFallback}`} aria-hidden>
           {initials(store.name)}
@@ -100,7 +101,7 @@ export function ProviderCard({
   return (
     <Link href={`/provider/${provider.id}`} className={`${styles.card} ${styles.providerCard}`}>
       <div className={`${styles.cardMedia} ${styles.cardMediaWide}`}>
-        {image ? <img src={image} alt="" loading="lazy" /> : <Placeholder art="handshake" />}
+        {image ? <Photo src={image} loading="lazy" /> : <Placeholder art="handshake" />}
         {provider.is_verified && (
           <span className={styles.badge}>
             <BadgeCheck size={12} className={styles.verified} aria-hidden />
@@ -136,7 +137,7 @@ export function EventCard({
   return (
     <Link href={`/event/${event.id}`} className={`${styles.card} ${styles.eventCard}`}>
       <div className={`${styles.cardMedia} ${styles.cardMediaWide}`}>
-        {image ? <img src={image} alt="" loading="lazy" /> : <Placeholder art="party-popper" />}
+        {image ? <Photo src={image} loading="lazy" /> : <Placeholder art="party-popper" />}
         <span className={`${styles.badge} ${styles.badgeDark}`}>
           <CalendarDays size={12} aria-hidden />
           {eventDay(event.event_date, intl)} · {eventTime(event.event_date, intl)}
