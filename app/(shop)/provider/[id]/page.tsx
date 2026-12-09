@@ -8,6 +8,8 @@ import { cityName, eventDayLong, minutes, money } from "@/lib/format";
 import { JsonLd, Rating, initials } from "@/components/shop/Cards";
 import { BuyPanel } from "@/components/shop/BuyPanel";
 import styles from "@/components/shop/shop.module.css";
+import { Photo } from "@/components/shop/Photo";
+import { plainUrl } from "@/lib/imageFocus";
 
 type Params = Promise<{ id: string }>;
 
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title,
     description,
     alternates: { canonical: `/provider/${p.id}` },
-    openGraph: { type: "profile", title, description, url: `/provider/${p.id}`, images: image ? [image] : undefined },
+    openGraph: { type: "profile", title, description, url: `/provider/${p.id}`, images: image ? [plainUrl(image)] : undefined },
   };
 }
 
@@ -60,7 +62,7 @@ export default async function ProviderPage({ params }: { params: Params }) {
           "@type": "ProfessionalService",
           name,
           description: provider.bio ?? undefined,
-          image: provider.avatar_url ?? undefined,
+          image: provider.avatar_url ? plainUrl(provider.avatar_url) : undefined,
           url: `https://bohiapp.com/provider/${provider.id}`,
           sameAs: safeWebsite ?? undefined,
           areaServed: city ?? undefined,
@@ -85,10 +87,10 @@ export default async function ProviderPage({ params }: { params: Params }) {
         <span>{name}</span>
       </nav>
 
-      <div className={`${styles.cover} ${cover ? "" : styles.coverEmpty}`}>{cover && <img src={cover} alt="" />}</div>
+      <div className={`${styles.cover} ${cover ? "" : styles.coverEmpty}`}>{cover && <Photo src={cover} />}</div>
       <div className={styles.profileHead}>
         {provider.avatar_url ? (
-          <img src={provider.avatar_url} alt="" className={styles.profileAvatar} />
+          <Photo src={provider.avatar_url} className={styles.profileAvatar} />
         ) : (
           <span className={`${styles.profileAvatar} ${styles.storeLogoFallback}`} aria-hidden>
             {initials(name)}

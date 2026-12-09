@@ -5,6 +5,7 @@ import { search } from "@/lib/catalog";
 import { eventDay, eventTime, money } from "@/lib/format";
 import { EmptyState, Section } from "@/components/shop/Cards";
 import styles from "@/components/shop/shop.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -49,7 +50,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             {r.products.map((p) => (
               <Link key={p.id} href={`/product/${p.id}`} className={styles.listItem}>
                 {p.images?.[0] ? (
-                  <img src={p.images[0]} alt="" className={styles.listItemThumb} loading="lazy" />
+                  <Photo src={p.images[0]} className={styles.listItemThumb} loading="lazy" />
                 ) : (
                   <img src="/illustrations/shopping-bag.svg" alt="" className={styles.listItemThumb} />
                 )}
@@ -70,7 +71,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             {r.stores.map((s) => (
               <Link key={s.id} href={`/store/${s.id}`} className={styles.listItem}>
                 {s.logo_url ? (
-                  <img src={s.logo_url} alt="" className={styles.listItemThumb} loading="lazy" />
+                  <Photo src={s.logo_url} className={styles.listItemThumb} loading="lazy" />
                 ) : (
                   <img src="/illustrations/store.svg" alt="" className={styles.listItemThumb} />
                 )}

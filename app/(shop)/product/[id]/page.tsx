@@ -13,6 +13,7 @@ import type { CartProduct } from "@/lib/cart";
 import { createSupabaseServer, getSessionUser } from "@/lib/supabase-server";
 import styles from "@/components/shop/shop.module.css";
 import account from "@/components/account/account.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 type Params = Promise<{ id: string }>;
 
@@ -104,7 +105,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         <div className={styles.gallery}>
           <div className={styles.galleryMain}>
             {images[0] ? (
-              <img src={images[0]} alt={product.title} />
+              <Photo src={images[0]} alt={product.title} />
             ) : (
               <div className={styles.cardPlaceholder}>
                 <img src="/illustrations/shopping-bag.svg" alt="" />
@@ -114,7 +115,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           {images.length > 1 && (
             <div className={styles.galleryThumbs}>
               {images.slice(1).map((src) => (
-                <img key={src} src={src} alt="" loading="lazy" />
+                <Photo key={src} src={src} loading="lazy" />
               ))}
             </div>
           )}
@@ -141,7 +142,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <div className={styles.block}>
               <Link href={`/store/${product.store.id}`} className={styles.sellerLink}>
                 {product.store.logo_url ? (
-                  <img src={product.store.logo_url} alt="" />
+                  <Photo src={product.store.logo_url} />
                 ) : (
                   <span className={styles.storeLogoFallback} aria-hidden>
                     {initials(product.store.name)}

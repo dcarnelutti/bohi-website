@@ -12,6 +12,7 @@ import { QtyStepper } from "./AddToCart";
 import { useCart } from "./CartProvider";
 import shop from "@/components/shop/shop.module.css";
 import s from "@/components/account/account.module.css";
+import { Photo } from "@/components/shop/Photo";
 
 type Store = { id: string; name: string; logo_url: string | null; is_active: boolean };
 type Fresh = Partial<CartProduct> & { id: string; is_active: boolean };
@@ -111,7 +112,7 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
         {store && (
           <Link href={`/store/${store.id}`} className={s.cartStore}>
             {store.logo_url ? (
-              <img src={store.logo_url} alt="" />
+              <Photo src={store.logo_url} />
             ) : (
               <span className={s.storeInitials} aria-hidden>
                 {initials(store.name)}
@@ -134,7 +135,7 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
           return (
             <div key={`${item.product_id}-${item.variant_id ?? ""}`} className={`${s.line} ${available ? "" : s.lineUnavailable}`}>
               {image ? (
-                <img src={image} alt="" className={s.lineThumb} />
+                <Photo src={image} className={s.lineThumb} />
               ) : (
                 <span className={`${s.lineThumb} ${s.lineThumbEmpty}`}>
                   <img src="/illustrations/shopping-bag.svg" alt="" />
