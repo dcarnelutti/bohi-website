@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CircleCheck, Minus, Plus, ShoppingCart } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { MAX_QTY, type CartItem, type CartProduct } from "@/lib/cart";
 import { messages } from "@/lib/messages";
@@ -77,7 +78,7 @@ export function AddToCart({ locale, product, disabled }: { locale: Locale; produ
           onClick={onAdd}
           disabled={disabled || !ready}
         >
-          <ShoppingCart size={18} aria-hidden />
+          <MonoIcon name="cart" light="alpha" size={18} />
           {m.addToCart}
         </button>
       </div>
@@ -85,7 +86,7 @@ export function AddToCart({ locale, product, disabled }: { locale: Locale; produ
         {added && (
           <div className={s.addedBox}>
             <span>
-              <CircleCheck size={18} aria-hidden /> {m.added}
+              <MonoIcon name="check-circle" size={18} /> {m.added}
             </span>
             <Link href="/cart">{m.goToCart}</Link>
           </div>

@@ -1,4 +1,4 @@
-import { Smartphone } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { I18n } from "@/lib/i18n";
 import { APP_STORE_URL } from "@/lib/site";
 import styles from "./shop.module.css";
@@ -21,7 +21,7 @@ export function BuyPanel({
     <div className={styles.buyPanel}>
       {children}
       <a href={APP_STORE_URL} className={`${styles.btnPrimary} ${styles.btnBlock}`}>
-        <Smartphone size={18} aria-hidden />
+        <MonoIcon name="smartphone" light="alpha" size={18} />
         {label}
       </a>
       <p>{i18n.m.buy.soon}</p>

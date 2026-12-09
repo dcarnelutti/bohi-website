@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { LogIn, Trash2, UserPlus } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { MAX_QTY, unitPrice, type CartProduct } from "@/lib/cart";
 import { money } from "@/lib/format";
@@ -164,7 +164,7 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
                     aria-label={`${m.remove}: ${p.title}`}
                     title={m.remove}
                   >
-                    <Trash2 size={18} aria-hidden />
+                    <MonoIcon name="trash" size={18} />
                   </button>
                 </div>
               </div>
@@ -196,10 +196,10 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
         ) : (
           <>
             <Link href="/login?next=%2Fcheckout" className={`${shop.btnPrimary} ${shop.btnBlock}`}>
-              <LogIn size={18} aria-hidden /> {messages[locale].auth.signIn}
+              <MonoIcon name="user" light="alpha" size={18} /> {messages[locale].auth.signIn}
             </Link>
             <Link href="/signup?next=%2Fcheckout" className={`${shop.btnGhost} ${shop.btnBlock}`}>
-              <UserPlus size={18} aria-hidden /> {messages[locale].auth.createAccount}
+              <MonoIcon name="user-plus" size={18} /> {messages[locale].auth.createAccount}
             </Link>
             <p className={s.summaryNote}>{m.guestBody}</p>
           </>

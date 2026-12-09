@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleAlert } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { AuthShell } from "@/components/account/AuthShell";
 import { ResetForm } from "@/components/account/AuthForms";
@@ -20,7 +20,7 @@ export default async function ResetPage({ searchParams }: { searchParams: Search
     <AuthShell art="lock" title={m.auth.resetTitle} subtitle={m.auth.resetSubtitle}>
       {sp.error === "link" && (
         <p role="alert" className={s.error} style={{ marginTop: 20 }}>
-          <CircleAlert size={18} aria-hidden />
+          <MonoIcon name="alert" size={18} />
           {m.auth.linkInvalid}
         </p>
       )}

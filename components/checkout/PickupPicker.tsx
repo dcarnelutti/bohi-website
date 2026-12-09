@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { CalendarDays, Clock } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import s from "@/components/booking/booking.module.css";
@@ -92,7 +92,7 @@ export function PickupPicker({
       <div className={s.options} role="radiogroup" aria-label={m.pickupTitle}>
         <label className={s.option}>
           <input type="radio" name="pickup-mode" checked={value.mode === "asap"} onChange={() => onChange({ mode: "asap", requestedAt: null })} />
-          <Clock size={18} aria-hidden style={{ color: "var(--primary-dark)", flexShrink: 0 }} />
+          <MonoIcon name="clock" size={18} style={{ color: "var(--primary-dark)", flexShrink: 0 }} />
           <span className={s.optionMain}>
             <strong>{m.asap}</strong>
             <span>{preorder ? m.asapHintPreorder : m.asapHint}</span>
@@ -105,7 +105,7 @@ export function PickupPicker({
             checked={value.mode === "scheduled"}
             onChange={() => onChange({ mode: "scheduled", requestedAt: firstOpen().toISOString() })}
           />
-          <CalendarDays size={18} aria-hidden style={{ color: "var(--primary-dark)", flexShrink: 0 }} />
+          <MonoIcon name="calendar" size={18} style={{ color: "var(--primary-dark)", flexShrink: 0 }} />
           <span className={s.optionMain}>
             <strong>{m.pickDate}</strong>
           </span>

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
-import { Lock } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { money } from "@/lib/format";
@@ -168,7 +168,7 @@ function PaymentForm({
         <div className={s.payBox}>
           <PaymentElement onReady={() => setReady(true)} options={{ layout: "tabs" }} />
           <p className={s.secure}>
-            <Lock size={14} aria-hidden />
+            <MonoIcon name="lock" size={14} />
             <span>{note}</span>
           </p>
         </div>

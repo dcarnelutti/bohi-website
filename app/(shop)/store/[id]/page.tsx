@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, MapPin, Navigation, Store as StoreIcon, Wallet } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { getStore, getStoreProducts } from "@/lib/catalog";
 import { cityName } from "@/lib/format";
@@ -86,11 +87,11 @@ export default async function StorePage({ params }: { params: Params }) {
           <div className={styles.detailMeta}>
             {city && (
               <span>
-                <MapPin size={15} aria-hidden /> {city}
+                <MonoIcon name="map-pin" size={15} /> {city}
               </span>
             )}
             <span>
-              <StoreIcon size={15} aria-hidden /> {m.store.pickup}
+              <MonoIcon name="store" size={15} /> {m.store.pickup}
             </span>
           </div>
         </div>
@@ -137,7 +138,7 @@ export default async function StorePage({ params }: { params: Params }) {
                   target="_blank"
                   rel="noopener"
                 >
-                  <Navigation size={15} aria-hidden /> {m.store.directions}
+                  <MonoIcon name="navigation" size={15} /> {m.store.directions}
                 </a>
               </div>
             )}
@@ -151,7 +152,7 @@ export default async function StorePage({ params }: { params: Params }) {
             )}
             {store.accepts_cash && (
               <p style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                <Wallet size={15} aria-hidden /> {m.store.acceptsCash}
+                <MonoIcon name="wallet" size={15} /> {m.store.acceptsCash}
               </p>
             )}
           </div>

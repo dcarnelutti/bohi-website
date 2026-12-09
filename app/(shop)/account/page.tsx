@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight, Heart, KeyRound, LogOut, ShoppingCart, Smartphone } from "lucide-react";
+import { ChevronRight, Heart, LogOut } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { signOut } from "@/lib/auth-actions";
 import { APP_STORE_URL } from "@/lib/site";
@@ -66,11 +67,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
             <ChevronRight size={18} aria-hidden />
           </Link>
           <Link href="/cart">
-            <ShoppingCart size={20} aria-hidden /> {m.account.cart}
+            <MonoIcon name="cart" size={20} /> {m.account.cart}
             <ChevronRight size={18} aria-hidden />
           </Link>
           <Link href="/update-password">
-            <KeyRound size={20} aria-hidden /> {m.account.changePassword}
+            <MonoIcon name="lock" size={20} /> {m.account.changePassword}
             <ChevronRight size={18} aria-hidden />
           </Link>
         </nav>
@@ -81,7 +82,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
             {m.account.ordersBody}
           </p>
           <a href={APP_STORE_URL} className={`${shop.btnGhost} ${shop.btnSmall}`} style={{ marginTop: 12 }}>
-            <Smartphone size={16} aria-hidden /> {m.nav.getApp}
+            <MonoIcon name="smartphone" size={16} /> {m.nav.getApp}
           </a>
         </section>
 
