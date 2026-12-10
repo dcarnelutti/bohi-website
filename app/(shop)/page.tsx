@@ -111,9 +111,9 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
             <p>{m.hero.body}</p>
           </div>
           <div className={styles.heroArt} aria-hidden>
-            <img src="/illustrations/arepa.svg" alt="" style={{ left: 0, top: 30, width: 120 }} />
-            <img src="/illustrations/ticket.svg" alt="" style={{ left: 120, top: 0, width: 96 }} />
-            <img src="/illustrations/scissors.svg" alt="" style={{ left: 150, top: 92, width: 88 }} />
+            <img src="/illustrations/hero-arepa.svg" alt="" style={{ left: 0, top: 44, width: 156 }} />
+            <img src="/illustrations/hero-ticket.svg" alt="" style={{ left: 146, top: -6, width: 128 }} />
+            <img src="/illustrations/hero-scissors.svg" alt="" style={{ left: 178, top: 88, width: 118 }} />
           </div>
         </div>
       </section>

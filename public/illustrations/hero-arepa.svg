@@ -1,0 +1,51 @@
+<!-- Generated from brand/illustrations/hero-arepa.svg by brand/sync.py: edit the source, not this copy. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="edge" fill="#FAF5EF" stroke="#FAF5EF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 100 104)">
+      <path d="M28 118 A72 24 0 0 1 172 118 L172 130 A72 24 0 0 1 28 130 Z" />
+      <path d="M24.0 94.0 L24.0 104.0 Q17.0 112.1 31.5 115.3 Q33.5 126.7 52.6 124.3 Q63.1 136.7 83.1 129.3 Q100.0 140.3 116.9 129.3 Q136.9 136.7 147.4 124.3 Q166.5 126.7 168.5 115.3 Q183.0 112.1 176.0 104.0 L176.0 94.0 Z" />
+      <g transform="translate(58 126) rotate(32)">
+        <path d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <g transform="translate(104 134) rotate(-6)">
+        <path d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <g transform="translate(146 122) rotate(-34)">
+        <path d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <path d="M30 80 A70 24 0 0 0 170 80 L170 92 A70 24 0 0 1 30 92 Z" />
+      <ellipse cx="100" cy="80" rx="70" ry="24" />
+      <path d="M58 74 c4 -5 13 -4 14 1 c1 4 -9 6 -14 -1 Z" />
+      <path d="M92 66 c5 -4 15 -3 16 1 c0 4 -11 5 -16 -1 Z" />
+      <path d="M126 78 c4 -4 12 -3 13 1 c0 4 -9 5 -13 -1 Z" />
+      <path d="M88 88 c3 -3 9 -3 10 0 c0 3 -7 4 -10 0 Z" />
+      <path d="M136 64 c2 -2 7 -2 8 0 c0 2 -5 3 -8 0 Z" />
+    </g>
+    <path d="M88 42 c-8 -8 8 -12 0 -20" />
+    <path d="M114 42 c-8 -8 8 -12 0 -20" />
+  </g>
+  <g id="drawing" stroke="#2D1F0E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-8 100 104)">
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="4" d="M28 118 A72 24 0 0 1 172 118 L172 130 A72 24 0 0 1 28 130 Z" />
+      <path fill="#C1DDC5" stroke="#C1DDC5" stroke-width="4" d="M24.0 94.0 L24.0 104.0 Q17.0 112.1 31.5 115.3 Q33.5 126.7 52.6 124.3 Q63.1 136.7 83.1 129.3 Q100.0 140.3 116.9 129.3 Q136.9 136.7 147.4 124.3 Q166.5 126.7 168.5 115.3 Q183.0 112.1 176.0 104.0 L176.0 94.0 Z" />
+      <g transform="translate(58 126) rotate(32)">
+        <path fill="#4A9A55" stroke="#4A9A55" stroke-width="4" d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <g transform="translate(104 134) rotate(-6)">
+        <path fill="#4A9A55" stroke="#4A9A55" stroke-width="4" d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <g transform="translate(146 122) rotate(-34)">
+        <path fill="#4A9A55" stroke="#4A9A55" stroke-width="4" d="M0 -8 C12 -8 22 -3 22 0 C22 3 12 8 0 8 C-6 8 -10 4 -10 0 C-10 -4 -6 -8 0 -8 Z" />
+      </g>
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="4" d="M30 80 A70 24 0 0 0 170 80 L170 92 A70 24 0 0 1 30 92 Z" />
+      <ellipse fill="#F5DDB2" stroke="#F5DDB2" stroke-width="4" cx="100" cy="80" rx="70" ry="24" />
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="2" d="M58 74 c4 -5 13 -4 14 1 c1 4 -9 6 -14 -1 Z" />
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="2" d="M92 66 c5 -4 15 -3 16 1 c0 4 -11 5 -16 -1 Z" />
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="2" d="M126 78 c4 -4 12 -3 13 1 c0 4 -9 5 -13 -1 Z" />
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="2" d="M88 88 c3 -3 9 -3 10 0 c0 3 -7 4 -10 0 Z" />
+      <path fill="#E39A1E" stroke="#E39A1E" stroke-width="2" d="M136 64 c2 -2 7 -2 8 0 c0 2 -5 3 -8 0 Z" />
+    </g>
+    <path fill="none" stroke="#2D1F0E" stroke-width="6" d="M88 42 c-8 -8 8 -12 0 -20" />
+    <path fill="none" stroke="#2D1F0E" stroke-width="6" d="M114 42 c-8 -8 8 -12 0 -20" />
+  </g>
+</svg>

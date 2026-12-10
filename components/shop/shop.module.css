@@ -265,8 +265,8 @@
 
 .heroArt {
   position: relative;
-  width: 260px;
-  height: 180px;
+  width: 300px;
+  height: 200px;
   flex-shrink: 0;
 }
 
