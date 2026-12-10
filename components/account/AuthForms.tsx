@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { CircleAlert, CircleCheck, MailCheck } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import {
   completeWelcome,
   requestPasswordReset,
@@ -24,7 +24,7 @@ function ErrorBox({ text }: { text?: string }) {
   if (!text) return null;
   return (
     <p role="alert" className={s.error}>
-      <CircleAlert size={18} aria-hidden />
+      <MonoIcon name="alert" size={18} />
       {text}
     </p>
   );
@@ -33,7 +33,7 @@ function ErrorBox({ text }: { text?: string }) {
 function SuccessBox({ children }: { children: React.ReactNode }) {
   return (
     <div role="status" className={s.success}>
-      <CircleCheck size={18} aria-hidden />
+      <MonoIcon name="check-circle" size={18} />
       <div>{children}</div>
     </div>
   );
@@ -101,7 +101,7 @@ export function SignupForm({ locale, next }: { locale: Locale; next: string }) {
         </SuccessBox>
         <p className={s.finePrint}>{m.sameBrowser}</p>
         <Link href={next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`} className={`${shop.btnGhost} ${shop.btnBlock}`}>
-          <MailCheck size={18} aria-hidden /> {m.backToSignIn}
+          <MonoIcon name="mail" size={18} /> {m.backToSignIn}
         </Link>
       </div>
     );
@@ -244,7 +244,7 @@ export function NameForm({ locale, name }: { locale: Locale; name: string }) {
         <button type="submit" className={`${shop.btnGhost} ${pending ? s.btnBusy : ""}`} disabled={pending}>
           {state.saved && !pending ? (
             <>
-              <CircleCheck size={16} aria-hidden /> {m.saved}
+              <MonoIcon name="check-circle" size={16} /> {m.saved}
             </>
           ) : (
             m.save

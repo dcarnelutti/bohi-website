@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingCart } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { useCart } from "./CartProvider";
@@ -13,7 +13,7 @@ export function HeaderCart({ locale }: { locale: Locale }) {
   const shown = ready ? count : 0;
   return (
     <Link href="/cart" className={s.iconLink} aria-label={shown ? m.cartWith(shown) : m.cart}>
-      <ShoppingCart size={22} aria-hidden />
+      <MonoIcon name="cart" size={22} />
       {shown > 0 && (
         <span className={s.badge} aria-hidden>
           {shown > 99 ? "99+" : shown}

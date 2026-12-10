@@ -49,7 +49,7 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
     return (
       <div className={styles.container}>
         <div className={styles.section}>
-          <EmptyState art="hourglass" title={m.booking.slotGone} body={m.booking.slotTaken} cta={{ href: back, label: m.booking.pickAnother }} large />
+          <EmptyState art="calendar" title={m.booking.slotGone} body={m.booking.slotTaken} cta={{ href: back, label: m.booking.pickAnother }} large />
         </div>
       </div>
     );

@@ -30,6 +30,8 @@ import {
 } from "@/components/shop/Cards";
 import { AppBand, BusinessBand } from "@/components/shop/Chrome";
 import styles from "@/components/shop/shop.module.css";
+import { StickerIcon, type StickerName } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -45,10 +47,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const TABS: { id: Tab; art: string }[] = [
-  { id: "all", art: "house" },
-  { id: "products", art: "shopping-bag" },
-  { id: "services", art: "handshake" },
+// Los mismos stickers que la fila de categorías del inicio de la app, cada uno en su ficha de color.
+const TABS: { id: Tab; art: StickerName }[] = [
+  { id: "all", art: "home" },
+  { id: "products", art: "basket" },
+  { id: "services", art: "calendar" },
   { id: "events", art: "ticket" },
 ];
 
@@ -108,9 +111,9 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
             <p>{m.hero.body}</p>
           </div>
           <div className={styles.heroArt} aria-hidden>
-            <img src="/illustrations/arepa.svg" alt="" style={{ left: 0, top: 30, width: 120 }} />
-            <img src="/illustrations/ticket.svg" alt="" style={{ left: 120, top: 0, width: 96 }} />
-            <img src="/illustrations/scissors.svg" alt="" style={{ left: 150, top: 92, width: 88 }} />
+            <img src="/illustrations/hero-arepa.svg" alt="" style={{ left: 0, top: 44, width: 156 }} />
+            <img src="/illustrations/hero-ticket.svg" alt="" style={{ left: 146, top: -6, width: 128 }} />
+            <img src="/illustrations/hero-scissors.svg" alt="" style={{ left: 178, top: 88, width: 118 }} />
           </div>
         </div>
       </section>
@@ -124,7 +127,9 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
               className={styles.tab}
               aria-current={effectiveTab === t.id ? "page" : undefined}
             >
-              <img src={`/illustrations/${t.art}.svg`} alt="" className={styles.tabIcon} />
+              <span className={styles.tabTile} style={{ background: STICKER_TILE[t.art] }}>
+                <StickerIcon name={t.art} size={24} />
+              </span>
               {m.tabs[t.id]}
             </Link>
           ))}
@@ -193,13 +198,13 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
                 </div>
               ) : country ? (
                 <EmptyState
-                  art="shopping-bag"
+                  art="basket"
                   {...m.empty.productsCountry}
                   cta={{ href: tabHref("products"), label: m.empty.productsCountry.cta }}
                 />
               ) : (
                 <EmptyState
-                  art="shopping-bag"
+                  art="basket"
                   {...m.empty.products}
                   cta={{ href: VENDORS_URL, label: m.empty.products.cta }}
                 />
@@ -232,7 +237,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
               </div>
             ) : (
               <EmptyState
-                art="party-popper"
+                art="calendar"
                 {...m.empty.events}
                 cta={{ href: ORGANIZER_MAILTO, label: m.empty.events.cta }}
               />
@@ -302,7 +307,7 @@ function AllTab({
           </div>
         ) : (
           <EmptyState
-            art="handshake"
+            art="briefcase"
             {...m.empty.services}
             cta={{ href: PROVIDERS_URL, label: m.empty.services.cta }}
           />
@@ -318,7 +323,7 @@ function AllTab({
           </div>
         ) : (
           <EmptyState
-            art="party-popper"
+            art="calendar"
             {...m.empty.events}
             cta={{ href: ORGANIZER_MAILTO, label: m.empty.events.cta }}
           />
@@ -344,7 +349,7 @@ function ServicesByCategory({
     return (
       <Section title={m.home.services}>
         <EmptyState
-          art="handshake"
+          art="briefcase"
           {...m.empty.services}
           cta={{ href: PROVIDERS_URL, label: m.empty.services.cta }}
         />

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, CalendarCheck, ChevronRight, Clock, Globe, Languages, MapPin, MessageCircle, Star } from "lucide-react";
+import { ChevronRight, Star } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { getDefaultImages, getProvider, getProviderReviews } from "@/lib/catalog";
 import { cityName, eventDayLong, minutes, money } from "@/lib/format";
@@ -102,7 +103,7 @@ export default async function ProviderPage({ params }: { params: Params }) {
             {provider.company && <span>{provider.full_name}</span>}
             {provider.is_verified && (
               <span>
-                <BadgeCheck size={15} className={styles.verified} aria-hidden /> {m.card.verified}
+                <MonoIcon name="badge-check" size={15} className={styles.verified} /> {m.card.verified}
               </span>
             )}
             <Rating rating={provider.rating} count={provider.review_count} i18n={i18n} />
@@ -116,17 +117,17 @@ export default async function ProviderPage({ params }: { params: Params }) {
             {provider.specialty && <span className={styles.pill}>{provider.specialty}</span>}
             {city && (
               <span>
-                <MapPin size={15} aria-hidden /> {city}
+                <MonoIcon name="map-pin" size={15} /> {city}
               </span>
             )}
             {provider.languages?.length ? (
               <span>
-                <Languages size={15} aria-hidden /> {provider.languages.join(", ")}
+                <MonoIcon name="message" size={15} /> {provider.languages.join(", ")}
               </span>
             ) : null}
             {safeWebsite && (
               <a href={safeWebsite} target="_blank" rel="noopener nofollow" style={{ color: "var(--primary-dark)", fontWeight: 700 }}>
-                <Globe size={15} aria-hidden /> {websiteLabel(safeWebsite)}
+                <MonoIcon name="globe" size={15} /> {websiteLabel(safeWebsite)}
               </a>
             )}
           </div>
@@ -148,12 +149,12 @@ export default async function ProviderPage({ params }: { params: Params }) {
                       <strong>{s.name}</strong>
                       {s.requires_slot === false ? (
                         <span>
-                          <MessageCircle size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                          <MonoIcon name="message" size={12} style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
                           {m.booking.noSlotTag}
                         </span>
                       ) : (
                         <span>
-                          <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                          <MonoIcon name="clock" size={12} style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
                           {minutes(s.duration_minutes, locale)}
                         </span>
                       )}
@@ -203,7 +204,7 @@ export default async function ProviderPage({ params }: { params: Params }) {
             // Reservar en la web: mismo calendario, mismo cobro y misma cita que en la app.
             <div className={styles.buyPanel}>
               <Link href={`/provider/${provider.id}/book`} className={`${styles.btnPrimary} ${styles.btnBlock}`}>
-                <CalendarCheck size={18} aria-hidden />
+                <MonoIcon name="calendar-check" light="alpha" size={18} />
                 {m.booking.cta}
               </Link>
               <p>{m.booking.alsoInApp}</p>

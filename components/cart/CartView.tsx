@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { LogIn, Trash2, UserPlus } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { MAX_QTY, unitPrice, type CartProduct } from "@/lib/cart";
 import { money } from "@/lib/format";
@@ -13,6 +13,8 @@ import { useCart } from "./CartProvider";
 import shop from "@/components/shop/shop.module.css";
 import s from "@/components/account/account.module.css";
 import { Photo } from "@/components/shop/Photo";
+import { StickerIcon } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 type Store = { id: string; name: string; logo_url: string | null; is_active: boolean };
 type Fresh = Partial<CartProduct> & { id: string; is_active: boolean };
@@ -83,7 +85,7 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
   if (items.length === 0) {
     return (
       <div className={`${shop.empty} ${shop.emptyLarge}`} style={{ marginBottom: 56 }}>
-        <img src="/illustrations/shopping-bag.svg" alt="" />
+        <StickerIcon name="cart" />
         <div>
           <h3>{m.empty}</h3>
           <p>{m.emptySub}</p>
@@ -137,8 +139,8 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
               {image ? (
                 <Photo src={image} className={s.lineThumb} />
               ) : (
-                <span className={`${s.lineThumb} ${s.lineThumbEmpty}`}>
-                  <img src="/illustrations/shopping-bag.svg" alt="" />
+                <span className={`${s.lineThumb} ${s.lineThumbEmpty}`} style={{ background: STICKER_TILE.basket }}>
+                  <StickerIcon name="basket" size={44} />
                 </span>
               )}
               <div className={s.lineInfo}>
@@ -164,7 +166,7 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
                     aria-label={`${m.remove}: ${p.title}`}
                     title={m.remove}
                   >
-                    <Trash2 size={18} aria-hidden />
+                    <MonoIcon name="trash" size={18} />
                   </button>
                 </div>
               </div>
@@ -196,10 +198,10 @@ export function CartView({ locale, showInactive = false }: { locale: Locale; sho
         ) : (
           <>
             <Link href="/login?next=%2Fcheckout" className={`${shop.btnPrimary} ${shop.btnBlock}`}>
-              <LogIn size={18} aria-hidden /> {messages[locale].auth.signIn}
+              <MonoIcon name="user" light="alpha" size={18} /> {messages[locale].auth.signIn}
             </Link>
             <Link href="/signup?next=%2Fcheckout" className={`${shop.btnGhost} ${shop.btnBlock}`}>
-              <UserPlus size={18} aria-hidden /> {messages[locale].auth.createAccount}
+              <MonoIcon name="user-plus" size={18} /> {messages[locale].auth.createAccount}
             </Link>
             <p className={s.summaryNote}>{m.guestBody}</p>
           </>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CircleAlert } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { loginHref, safeNext } from "@/lib/paths";
 import { getSessionUser } from "@/lib/supabase-server";
@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
     <AuthShell art="profile-card" title={m.auth.signInTitle} subtitle={m.auth.signInSubtitle}>
       {sp.error === "link" && (
         <p role="alert" className={s.error} style={{ marginTop: 20 }}>
-          <CircleAlert size={18} aria-hidden />
+          <MonoIcon name="alert" size={18} />
           {m.auth.linkInvalid}
         </p>
       )}

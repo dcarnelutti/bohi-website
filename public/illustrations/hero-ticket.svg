@@ -1,0 +1,27 @@
+<!-- Generated from brand/illustrations/hero-ticket.svg by brand/sync.py: edit the source, not this copy. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g id="edge" fill="#FAF5EF" stroke="#FAF5EF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-14 100 100)">
+      <path d="M30 60 H128 V140 H30 a8 8 0 0 1 -8 -8 V116 a16 16 0 0 0 0 -32 V68 a8 8 0 0 1 8 -8 Z" />
+      <path d="M138 60 H170 a8 8 0 0 1 8 8 V84 a16 16 0 0 0 0 32 V132 a8 8 0 0 1 -8 8 H138 Z" />
+      <path d="M62 74 L68.5 87 L83 89 L72.5 99 L75 113.5 L62 106.7 L49 113.5 L51.5 99 L41 89 L55.5 87 Z" />
+      <rect x="92" y="84" width="24" height="8" rx="4" />
+      <rect x="92" y="100" width="24" height="8" rx="4" />
+      <rect x="92" y="116" width="14" height="8" rx="4" />
+      <rect x="146" y="76" width="5" height="48" rx="2.5" />
+      <rect x="156" y="76" width="9" height="48" rx="3" />
+    </g>
+  </g>
+  <g id="drawing" stroke="#2D1F0E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-14 100 100)">
+      <path fill="#8058C7" stroke="#8058C7" stroke-width="4" d="M30 60 H128 V140 H30 a8 8 0 0 1 -8 -8 V116 a16 16 0 0 0 0 -32 V68 a8 8 0 0 1 8 -8 Z" />
+      <path fill="#D4C6EC" stroke="#D4C6EC" stroke-width="4" d="M138 60 H170 a8 8 0 0 1 8 8 V84 a16 16 0 0 0 0 32 V132 a8 8 0 0 1 -8 8 H138 Z" />
+      <path fill="#D4C6EC" stroke="#D4C6EC" stroke-width="3" d="M62 74 L68.5 87 L83 89 L72.5 99 L75 113.5 L62 106.7 L49 113.5 L51.5 99 L41 89 L55.5 87 Z" />
+      <rect fill="#D4C6EC" stroke="#D4C6EC" stroke-width="0" x="92" y="84" width="24" height="8" rx="4" />
+      <rect fill="#D4C6EC" stroke="#D4C6EC" stroke-width="0" x="92" y="100" width="24" height="8" rx="4" />
+      <rect fill="#D4C6EC" stroke="#D4C6EC" stroke-width="0" x="92" y="116" width="14" height="8" rx="4" />
+      <rect fill="#8058C7" stroke="#8058C7" stroke-width="0" x="146" y="76" width="5" height="48" rx="2.5" />
+      <rect fill="#8058C7" stroke="#8058C7" stroke-width="0" x="156" y="76" width="9" height="48" rx="3" />
+    </g>
+  </g>
+</svg>

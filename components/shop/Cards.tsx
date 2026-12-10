@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { BadgeCheck, CalendarDays, MapPin, Star } from "lucide-react";
+import { Star } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { I18n } from "@/lib/i18n";
 import type { EventSummary, ProductSummary, ProviderSummary, StoreSummary } from "@/lib/catalog";
 import { cityName, eventDay, eventTime, money } from "@/lib/format";
 import styles from "./shop.module.css";
 import { Photo } from "@/components/shop/Photo";
+import { StickerIcon, type StickerName } from "@/components/SchemeIcon";
 
 // Las fotos vienen de Supabase Storage y de lo que suba cada vendedor, así que
 // van con <img> y carga diferida en lugar de next/image (que exigiría listar
@@ -104,7 +106,7 @@ export function ProviderCard({
         {image ? <Photo src={image} loading="lazy" /> : <Placeholder art="handshake" />}
         {provider.is_verified && (
           <span className={styles.badge}>
-            <BadgeCheck size={12} className={styles.verified} aria-hidden />
+            <MonoIcon name="badge-check" size={12} className={styles.verified} />
             {m.card.verified}
           </span>
         )}
@@ -139,7 +141,7 @@ export function EventCard({
       <div className={`${styles.cardMedia} ${styles.cardMediaWide}`}>
         {image ? <Photo src={image} loading="lazy" /> : <Placeholder art="party-popper" />}
         <span className={`${styles.badge} ${styles.badgeDark}`}>
-          <CalendarDays size={12} aria-hidden />
+          <MonoIcon name="calendar" size={12} />
           {eventDay(event.event_date, intl)} · {eventTime(event.event_date, intl)}
         </span>
       </div>
@@ -147,7 +149,7 @@ export function EventCard({
         <span className={styles.cardTitle}>{event.title}</span>
         {where && (
           <span className={styles.cardMeta}>
-            <MapPin size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+            <MonoIcon name="map-pin" size={12} style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
             {where}
           </span>
         )}
@@ -168,7 +170,7 @@ export function EmptyState({
   cta,
   large,
 }: {
-  art: string;
+  art: StickerName;
   title: string;
   body: string;
   cta?: { href: string; label: string };
@@ -176,7 +178,8 @@ export function EmptyState({
 }) {
   return (
     <div className={`${styles.empty} ${large ? styles.emptyLarge : ""}`}>
-      <img src={`/illustrations/${art}.svg`} alt="" />
+      {/* Como los estados vacíos de la app: el sticker solo, sin ficha. */}
+      <StickerIcon name={art} />
       <div>
         <h3>{title}</h3>
         <p>{body}</p>

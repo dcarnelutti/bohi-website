@@ -17,6 +17,7 @@ import { PickupPicker, type Pickup } from "./PickupPicker";
 import shop from "@/components/shop/shop.module.css";
 import acc from "@/components/account/account.module.css";
 import s from "@/components/booking/booking.module.css";
+import { StickerIcon } from "@/components/SchemeIcon";
 
 type Store = { id: string; name: string; is_active: boolean; accepts_cash: boolean; accepts_card_on_pickup: boolean };
 type Fresh = Partial<CartProduct> & { id: string; is_active: boolean };
@@ -125,7 +126,7 @@ export function CartCheckout({
   if (items.length === 0) {
     return (
       <div className={`${shop.empty} ${shop.emptyLarge}`} style={{ marginBottom: 56 }}>
-        <img src="/illustrations/shopping-bag.svg" alt="" />
+        <StickerIcon name="cart" />
         <div>
           <h3>{messages[locale].cart.empty}</h3>
           <p>{messages[locale].cart.emptySub}</p>

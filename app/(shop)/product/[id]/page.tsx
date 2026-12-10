@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Clock, PackageX } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { getProduct, getStoreProducts } from "@/lib/catalog";
 import { eventDayLong, money } from "@/lib/format";
@@ -159,12 +160,12 @@ export default async function ProductPage({ params }: { params: Params }) {
           <div className={styles.buyPanel}>
             {soldOut && (
               <p className={styles.notice} style={{ marginTop: 0, marginBottom: 12 }}>
-                <PackageX size={18} aria-hidden /> {m.product.outOfStock}
+                <MonoIcon name="package" size={18} /> {m.product.outOfStock}
               </p>
             )}
             {product.preorder_enabled && product.preorder_deadline && (
               <p className={styles.notice} style={{ marginTop: 0, marginBottom: 12 }}>
-                <Clock size={18} aria-hidden />
+                <MonoIcon name="clock" size={18} />
                 {m.product.preorderUntil(eventDayLong(product.preorder_deadline, intl))}
               </p>
             )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Clock, MessageCircle } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { Locale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { money, minutes } from "@/lib/format";
@@ -120,12 +120,12 @@ export function BookingPicker({
                 <strong>{svc.name}</strong>
                 {svc.requires_slot === false ? (
                   <span>
-                    <MessageCircle size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                    <MonoIcon name="message" size={12} style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
                     {m.noSlotTag}
                   </span>
                 ) : (
                   <span>
-                    <Clock size={12} aria-hidden style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
+                    <MonoIcon name="clock" size={12} style={{ display: "inline", verticalAlign: "-1px" }} />{" "}
                     {minutes(svc.duration_minutes, locale)}
                   </span>
                 )}

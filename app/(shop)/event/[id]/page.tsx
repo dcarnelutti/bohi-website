@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, ChevronRight, Clock, MapPin, Navigation, Ticket } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import { getI18n } from "@/lib/i18n";
 import { getDefaultImages, getEvent, type TicketType } from "@/lib/catalog";
 import { cityName, eventDayLong, eventTime, money } from "@/lib/format";
@@ -120,7 +121,7 @@ export default async function EventPage({ params }: { params: Params }) {
 
           <div className={styles.list} style={{ marginTop: 16 }}>
             <div className={styles.listItem}>
-              <CalendarDays size={20} aria-hidden style={{ color: "var(--primary-dark)" }} />
+              <MonoIcon name="calendar" size={20} style={{ color: "var(--primary-dark)" }} />
               <div className={styles.listItemMain}>
                 <strong>
                   <time dateTime={event.event_date}>{eventDayLong(event.event_date, intl)}</time>
@@ -133,24 +134,24 @@ export default async function EventPage({ params }: { params: Params }) {
             </div>
             {place.length > 0 && (
               <a href={mapsUrl(place)} target="_blank" rel="noopener" className={styles.listItem}>
-                <MapPin size={20} aria-hidden style={{ color: "var(--primary-dark)" }} />
+                <MonoIcon name="map-pin" size={20} style={{ color: "var(--primary-dark)" }} />
                 <div className={styles.listItemMain}>
                   <strong>{event.venue_name ?? city}</strong>
                   <span>{[event.venue_address, city].filter(Boolean).join(", ")}</span>
                 </div>
-                <Navigation size={16} aria-label={m.event.directions} style={{ color: "var(--text-secondary)" }} />
+                <MonoIcon name="navigation" size={16} label={m.event.directions} style={{ color: "var(--text-secondary)" }} />
               </a>
             )}
           </div>
 
           {isPast ? (
             <p className={styles.notice} style={{ marginTop: 20 }}>
-              <Clock size={18} aria-hidden /> {m.event.past}
+              <MonoIcon name="clock" size={18} /> {m.event.past}
             </p>
           ) : event.listing_only ? (
             <div className={styles.buyPanel}>
               <p className={styles.notice} style={{ marginTop: 0 }}>
-                <Ticket size={18} aria-hidden />
+                <MonoIcon name="ticket" size={18} />
                 <span>
                   <strong>{m.event.freeEntryTitle}.</strong> {m.event.freeEntryBody}
                 </span>

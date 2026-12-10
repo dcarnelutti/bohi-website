@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Smartphone, UserRound } from "lucide-react";
+import { MonoIcon } from "@/components/SchemeIcon";
 import type { I18n } from "@/lib/i18n";
 import { SHOW_INACTIVE } from "@/lib/catalog";
 import { APP_STORE_URL, ORGANIZER_MAILTO, PROVIDERS_URL, VENDORS_URL } from "@/lib/site";
@@ -9,12 +9,14 @@ import { HeaderCart } from "@/components/cart/HeaderCart";
 import { LocaleSwitch } from "./LocaleSwitch";
 import account from "@/components/account/account.module.css";
 import styles from "./shop.module.css";
+import { StickerIcon } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 function SearchForm({ i18n, defaultValue }: { i18n: I18n; defaultValue?: string }) {
   const { m } = i18n;
   return (
     <form action="/search" role="search" className={styles.searchForm}>
-      <Search size={18} className={styles.searchIcon} aria-hidden />
+      <MonoIcon name="search" size={18} className={styles.searchIcon} />
       <input
         type="search"
         name="q"
@@ -35,7 +37,7 @@ function AccountLink({ i18n, user }: { i18n: I18n; user: SessionUser | null }) {
   if (!user) {
     return (
       <Link href="/login" className={account.signInLink} aria-label={m.nav.signIn}>
-        <UserRound size={18} aria-hidden />
+        <MonoIcon name="user" size={18} />
         <span className={account.signInText}>{m.nav.signIn}</span>
       </Link>
     );
@@ -73,7 +75,7 @@ export function SiteHeader({ i18n, query, user }: { i18n: I18n; query?: string; 
                 className={`${styles.btnPrimary} ${styles.btnSmall} ${styles.getAppButton}`}
                 aria-label={m.nav.getApp}
               >
-                <Smartphone size={16} aria-hidden />
+                <MonoIcon name="smartphone" light="alpha" size={16} />
                 <span className={styles.getAppText}>{m.nav.getApp}</span>
               </a>
               <HeaderCart locale={locale} />
@@ -98,7 +100,7 @@ export function AppBand({ i18n }: { i18n: I18n }) {
         <p>{m.appBand.body}</p>
       </div>
       <a href={APP_STORE_URL} className={styles.appStoreBtn}>
-        <Smartphone size={18} aria-hidden />
+        <MonoIcon name="smartphone" size={18} />
         {m.appBand.appStore}
       </a>
     </section>
@@ -108,9 +110,9 @@ export function AppBand({ i18n }: { i18n: I18n }) {
 export function BusinessBand({ i18n }: { i18n: I18n }) {
   const { m } = i18n;
   const links = [
-    { href: VENDORS_URL, label: m.business.store, art: "store" },
-    { href: PROVIDERS_URL, label: m.business.provider, art: "toolbox" },
-    { href: ORGANIZER_MAILTO, label: m.business.organizer, art: "ticket" },
+    { href: VENDORS_URL, label: m.business.store, art: "store" as const },
+    { href: PROVIDERS_URL, label: m.business.provider, art: "briefcase" as const },
+    { href: ORGANIZER_MAILTO, label: m.business.organizer, art: "ticket" as const },
   ];
   return (
     <section className={styles.businessBand} id="negocios">
@@ -119,7 +121,9 @@ export function BusinessBand({ i18n }: { i18n: I18n }) {
       <div className={styles.businessLinks}>
         {links.map((l) => (
           <a key={l.art} href={l.href} className={styles.businessLink}>
-            <img src={`/illustrations/${l.art}.svg`} alt="" />
+            <span className={styles.stickerTile} style={{ background: STICKER_TILE[l.art], width: 44, height: 44, borderRadius: 12 }}>
+              <StickerIcon name={l.art} size={31} />
+            </span>
             {l.label}
           </a>
         ))}
