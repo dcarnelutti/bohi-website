@@ -6,6 +6,7 @@ import type { EventSummary, ProductSummary, ProviderSummary, StoreSummary } from
 import { cityName, eventDay, eventTime, money } from "@/lib/format";
 import styles from "./shop.module.css";
 import { Photo } from "@/components/shop/Photo";
+import { StickerIcon, type StickerName } from "@/components/SchemeIcon";
 
 // Las fotos vienen de Supabase Storage y de lo que suba cada vendedor, así que
 // van con <img> y carga diferida en lugar de next/image (que exigiría listar
@@ -169,7 +170,7 @@ export function EmptyState({
   cta,
   large,
 }: {
-  art: string;
+  art: StickerName;
   title: string;
   body: string;
   cta?: { href: string; label: string };
@@ -177,7 +178,8 @@ export function EmptyState({
 }) {
   return (
     <div className={`${styles.empty} ${large ? styles.emptyLarge : ""}`}>
-      <img src={`/illustrations/${art}.svg`} alt="" />
+      {/* Como los estados vacíos de la app: el sticker solo, sin ficha. */}
+      <StickerIcon name={art} />
       <div>
         <h3>{title}</h3>
         <p>{body}</p>

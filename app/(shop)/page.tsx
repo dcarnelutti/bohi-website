@@ -198,13 +198,13 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
                 </div>
               ) : country ? (
                 <EmptyState
-                  art="shopping-bag"
+                  art="basket"
                   {...m.empty.productsCountry}
                   cta={{ href: tabHref("products"), label: m.empty.productsCountry.cta }}
                 />
               ) : (
                 <EmptyState
-                  art="shopping-bag"
+                  art="basket"
                   {...m.empty.products}
                   cta={{ href: VENDORS_URL, label: m.empty.products.cta }}
                 />
@@ -237,7 +237,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
               </div>
             ) : (
               <EmptyState
-                art="party-popper"
+                art="calendar"
                 {...m.empty.events}
                 cta={{ href: ORGANIZER_MAILTO, label: m.empty.events.cta }}
               />
@@ -307,7 +307,7 @@ function AllTab({
           </div>
         ) : (
           <EmptyState
-            art="handshake"
+            art="briefcase"
             {...m.empty.services}
             cta={{ href: PROVIDERS_URL, label: m.empty.services.cta }}
           />
@@ -323,7 +323,7 @@ function AllTab({
           </div>
         ) : (
           <EmptyState
-            art="party-popper"
+            art="calendar"
             {...m.empty.events}
             cta={{ href: ORGANIZER_MAILTO, label: m.empty.events.cta }}
           />
@@ -349,7 +349,7 @@ function ServicesByCategory({
     return (
       <Section title={m.home.services}>
         <EmptyState
-          art="handshake"
+          art="briefcase"
           {...m.empty.services}
           cta={{ href: PROVIDERS_URL, label: m.empty.services.cta }}
         />

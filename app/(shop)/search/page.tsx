@@ -6,6 +6,8 @@ import { eventDay, eventTime, money } from "@/lib/format";
 import { EmptyState, Section } from "@/components/shop/Cards";
 import styles from "@/components/shop/shop.module.css";
 import { Photo } from "@/components/shop/Photo";
+import { StickerIcon } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
@@ -25,7 +27,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
     return (
       <div className={styles.container}>
         <div className={styles.section}>
-          <EmptyState art="magnifying-glass" title={m.search.prompt} body={m.search.promptBody} large />
+          <EmptyState art="search" title={m.search.prompt} body={m.search.promptBody} large />
         </div>
       </div>
     );
@@ -40,7 +42,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
       {total === 0 && (
         <div className={styles.section}>
-          <EmptyState art="magnifying-glass" title={m.search.noResults} body={m.search.noResultsBody} large />
+          <EmptyState art="search" title={m.search.noResults} body={m.search.noResultsBody} large />
         </div>
       )}
 
@@ -52,7 +54,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 {p.images?.[0] ? (
                   <Photo src={p.images[0]} className={styles.listItemThumb} loading="lazy" />
                 ) : (
-                  <img src="/illustrations/shopping-bag.svg" alt="" className={styles.listItemThumb} />
+                  <span className={`${styles.listItemThumb} ${styles.stickerTile}`} style={{ background: STICKER_TILE.basket }}>
+                    <StickerIcon name="basket" size={34} />
+                  </span>
                 )}
                 <div className={styles.listItemMain}>
                   <strong>{p.title}</strong>
@@ -73,7 +77,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 {s.logo_url ? (
                   <Photo src={s.logo_url} className={styles.listItemThumb} loading="lazy" />
                 ) : (
-                  <img src="/illustrations/store.svg" alt="" className={styles.listItemThumb} />
+                  <span className={`${styles.listItemThumb} ${styles.stickerTile}`} style={{ background: STICKER_TILE.store }}>
+                    <StickerIcon name="store" size={34} />
+                  </span>
                 )}
                 <div className={styles.listItemMain}>
                   <strong>{s.name}</strong>
@@ -90,7 +96,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <div className={styles.list}>
             {r.providers.map((p) => (
               <Link key={p.id} href={`/provider/${p.id}`} className={styles.listItem}>
-                <img src="/illustrations/handshake.svg" alt="" className={styles.listItemThumb} />
+                <span className={`${styles.listItemThumb} ${styles.stickerTile}`} style={{ background: STICKER_TILE.briefcase }}>
+                    <StickerIcon name="briefcase" size={34} />
+                  </span>
                 <div className={styles.listItemMain}>
                   <strong>{p.company || p.full_name}</strong>
                   <span>{[p.company ? p.full_name : null, p.specialty].filter(Boolean).join(" · ")}</span>
@@ -106,7 +114,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <div className={styles.list}>
             {r.events.map((e) => (
               <Link key={e.id} href={`/event/${e.id}`} className={styles.listItem}>
-                <img src="/illustrations/ticket.svg" alt="" className={styles.listItemThumb} />
+                <span className={`${styles.listItemThumb} ${styles.stickerTile}`} style={{ background: STICKER_TILE.ticket }}>
+                    <StickerIcon name="ticket" size={34} />
+                  </span>
                 <div className={styles.listItemMain}>
                   <strong>{e.title}</strong>
                   <span>

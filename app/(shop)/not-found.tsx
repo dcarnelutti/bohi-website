@@ -8,7 +8,7 @@ export default async function NotFound() {
     <div className={styles.container}>
       <div className={styles.section}>
         <EmptyState
-          art="magnifying-glass"
+          art="search"
           title={m.notFound.title}
           body={m.notFound.body}
           cta={{ href: "/", label: m.notFound.cta }}

@@ -621,7 +621,7 @@
   padding: 20px;
 }
 
-.empty img {
+.empty > svg {
   width: 72px;
   height: 72px;
   flex-shrink: 0;
@@ -653,7 +653,7 @@
   padding: 40px 20px;
 }
 
-.emptyLarge img {
+.emptyLarge > svg {
   width: 112px;
   height: 112px;
 }
@@ -743,9 +743,11 @@
   font-size: 15px;
 }
 
-.businessLink img {
-  width: 44px;
-  height: 44px;
+/* Sticker en su ficha de color (pestañas, negocios, miniaturas sin foto), como las categorías de la app. */
+.stickerTile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .businessLink:hover {

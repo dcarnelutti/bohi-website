@@ -113,7 +113,7 @@ export default async function StorePage({ params }: { params: Params }) {
               </div>
             ) : (
               <EmptyState
-                art="shopping-bag"
+                art="basket"
                 {...m.empty.products}
                 cta={{ href: VENDORS_URL, label: m.empty.products.cta }}
               />

@@ -9,6 +9,8 @@ import { HeaderCart } from "@/components/cart/HeaderCart";
 import { LocaleSwitch } from "./LocaleSwitch";
 import account from "@/components/account/account.module.css";
 import styles from "./shop.module.css";
+import { StickerIcon } from "@/components/SchemeIcon";
+import { STICKER_TILE } from "@/lib/schemeIcons";
 
 function SearchForm({ i18n, defaultValue }: { i18n: I18n; defaultValue?: string }) {
   const { m } = i18n;
@@ -108,9 +110,9 @@ export function AppBand({ i18n }: { i18n: I18n }) {
 export function BusinessBand({ i18n }: { i18n: I18n }) {
   const { m } = i18n;
   const links = [
-    { href: VENDORS_URL, label: m.business.store, art: "store" },
-    { href: PROVIDERS_URL, label: m.business.provider, art: "toolbox" },
-    { href: ORGANIZER_MAILTO, label: m.business.organizer, art: "ticket" },
+    { href: VENDORS_URL, label: m.business.store, art: "store" as const },
+    { href: PROVIDERS_URL, label: m.business.provider, art: "briefcase" as const },
+    { href: ORGANIZER_MAILTO, label: m.business.organizer, art: "ticket" as const },
   ];
   return (
     <section className={styles.businessBand} id="negocios">
@@ -119,7 +121,9 @@ export function BusinessBand({ i18n }: { i18n: I18n }) {
       <div className={styles.businessLinks}>
         {links.map((l) => (
           <a key={l.art} href={l.href} className={styles.businessLink}>
-            <img src={`/illustrations/${l.art}.svg`} alt="" />
+            <span className={styles.stickerTile} style={{ background: STICKER_TILE[l.art], width: 44, height: 44, borderRadius: 12 }}>
+              <StickerIcon name={l.art} size={31} />
+            </span>
             {l.label}
           </a>
         ))}
